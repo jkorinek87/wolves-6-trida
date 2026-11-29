@@ -198,7 +198,7 @@ function render(){
      .map(([k,l,c])=>`<span><i style="background:var(--${c})"></i>${l} ${cnt[k]}${n?' ('+Math.round(cnt[k]/n*100)+' %)':''}</span>`).join('');
 }
   const next=scoped.filter(m=>!played(m)).sort((a,b)=>-byDate(a,b));
-  $('season-sub').textContent=(season==='*'?'Všechny sezóny':'Sezóna '+season)+(comp?' · '+comp:' · všechny soutěže');
+  $('season-sub').textContent=(season==='*'?'Všechny sezóny':'Sezóna '+season)+(comp?' · '+comp:'');
   $('upd').textContent=state.updated?'Svazová data stažena '+fmt(state.updated)+' z ceskyhokej.cz':'';
   const last=done[0];
   if(last){
