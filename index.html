@@ -7,8 +7,20 @@
 <meta name="description" content="Neoficiální přehled výsledků U12 HC Pilsen Wolves pro rodiče">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
-<script>/* vánoční ozdoba loga: ?ozdoba=rohy = sobí parohy, jinak čepice */
-try{if(new URLSearchParams(location.search).get('ozdoba')==='rohy')document.documentElement.dataset.ozdoba='rohy'}catch(e){}</script>
+<script>
+/* ===== VÁNOČNÍ VERZE – zapíná se sama podle data =====
+   VANOCE_OD / VANOCE_DO: první a poslední den (včetně), měsíce se píší normálně (12 = prosinec)
+   OZDOBA: 'cepice' = santovská čepice, 'rohy' = sobí parohy
+   Na vyzkoušení: ?vanoce=ano / ?vanoce=ne a ?ozdoba=rohy / ?ozdoba=cepice v adrese */
+const VANOCE_OD=[2026,11,29], VANOCE_DO=[2027,1,6], OZDOBA='cepice';
+try{
+  const q=new URLSearchParams(location.search),now=new Date(),
+        od=new Date(VANOCE_OD[0],VANOCE_OD[1]-1,VANOCE_OD[2]),
+        po=new Date(VANOCE_DO[0],VANOCE_DO[1]-1,VANOCE_DO[2]+1);   // půlnoc po posledním dni
+  const zap=q.get('vanoce')==='ano'||(q.get('vanoce')!=='ne'&&now>=od&&now<po);
+  if(zap){const r=document.documentElement;r.classList.add('vanoce');r.dataset.ozdoba=q.get('ozdoba')||OZDOBA}
+}catch(e){}
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap">
 <style id="css">
 /* VOICE: sportovní, věcné, rychlé na čtení u mantinelu
@@ -31,24 +43,25 @@ h2{font-size:28px;margin-bottom:12px}
 .brand{display:flex;align-items:center;gap:clamp(12px,2.5vw,22px)}
 .brand>div{flex:1}
 .logo{flex:none;width:clamp(96px,16vw,140px);height:auto;filter:drop-shadow(0 0 1.5px #e6eef5) drop-shadow(0 0 1px #e6eef5)}
-/* ===== VÁNOČNÍ VERZE ===== */
+/* ===== VÁNOČNÍ VERZE (jen když má <html> třídu "vanoce") ===== */
 .xlogo{flex:none;position:relative;display:block;isolation:isolate}
 .xlogo .logo{display:block;position:relative;z-index:1}
-.xlogo svg{position:absolute;pointer-events:none;overflow:visible}
+.xlogo svg{position:absolute;pointer-events:none;overflow:visible;display:none}
 .xlogo .hat{z-index:2;width:74%;left:20%;top:-19%;transform:rotate(9deg);filter:drop-shadow(0 3px 3px #0007)}
 .xlogo .antlers{z-index:0;width:136%;left:-18%;top:-34%}
-:root[data-ozdoba=rohy] .xlogo .hat,:root:not([data-ozdoba=rohy]) .xlogo .antlers{display:none}
-:root[data-ozdoba=rohy] .brand{padding-top:clamp(28px,6vw,48px)}
-.brand{padding-top:clamp(14px,3vw,24px)}
-.top{position:relative;border-bottom:8px solid;border-image:repeating-linear-gradient(-45deg,var(--red) 0 12px,#f4f7fa 12px 24px) 8}
-.top>.wrap{position:relative;z-index:1}
-.top::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+.vanoce:not([data-ozdoba=rohy]) .xlogo .hat,.vanoce[data-ozdoba=rohy] .xlogo .antlers{display:block}
+.vanoce .brand{padding-top:clamp(14px,3vw,24px)}
+.vanoce[data-ozdoba=rohy] .brand{padding-top:clamp(28px,6vw,48px)}
+.vanoce .top{position:relative;border-bottom:8px solid;border-image:repeating-linear-gradient(-45deg,var(--red) 0 12px,#f4f7fa 12px 24px) 8}
+.vanoce .top>.wrap{position:relative;z-index:1}
+.vanoce .top::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
   background-image:radial-gradient(2.5px 2.5px at 30px 40px,#fff 60%,transparent),radial-gradient(2px 2px at 140px 110px,#fff 60%,transparent),radial-gradient(3px 3px at 90px 170px,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 180px 20px,#fff 60%,transparent),
     radial-gradient(2px 2px at 60px 90px,#dbe9f5 60%,transparent),radial-gradient(1.5px 1.5px at 230px 150px,#fff 60%,transparent);
   background-size:240px 200px,240px 200px,240px 200px,240px 200px,170px 150px,170px 150px}
-@media(prefers-reduced-motion:no-preference){.top::before{animation:snih 14s linear infinite}
+@media(prefers-reduced-motion:no-preference){.vanoce .top::before{animation:snih 14s linear infinite}
   @keyframes snih{to{background-position:30px 200px,30px 200px,30px 200px,30px 200px,-20px 150px,-20px 150px}}}
-.xmas{display:inline-block;margin-top:8px;font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:18px;letter-spacing:.5px;color:var(--lit)}
+.xmas{display:none;margin-top:8px;font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:18px;letter-spacing:.5px;color:var(--lit)}
+.vanoce .xmas{display:inline-block}
 .board{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:20px}
 .panel{background:#07121c;border:2px solid #1f364a;border-radius:14px;padding:18px;box-shadow:inset 0 0 40px #0006}
 .lbl{font-size:13px;color:#93a9bb}
@@ -130,7 +143,7 @@ tr.us td{background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:70
         <use href="#paroh" transform="translate(200 0) scale(-1 1)"/>
       </g>
     </svg>
-    <img class="logo" src="logo.png" alt="Logo HC Pilsen Wolves ve vánočním" width="220" height="240">
+    <img class="logo" src="logo.png" alt="Logo HC Pilsen Wolves" width="220" height="240">
     <svg class="hat" viewBox="0 0 120 92" aria-hidden="true">
       <path d="M14 70 C18 38 40 12 72 8 C96 5 112 22 114 46 C106 36 96 31 88 33 C80 35 84 52 104 70 Z" fill="#d4102f" stroke="#e6eef5" stroke-width="2.5" stroke-linejoin="round"/>
       <path d="M30 64 C36 40 52 22 72 16" fill="none" stroke="#ff4d6a" stroke-width="5" stroke-linecap="round" opacity=".55"/>
