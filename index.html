@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wolves 6. třída</title>
 <meta name="description" content="Neoficiální přehled výsledků 6. třídy HC Pilsen Wolves pro rodiče">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap">
 <style id="css">
 /* VOICE: sportovní, věcné, rychlé na čtení u mantinelu
@@ -24,6 +26,9 @@ h2{font-size:28px;margin-bottom:12px}
 .sub{color:var(--mut);margin:4px 0 0}
 .top{background:var(--board);color:#e6eef5;border-bottom:6px solid var(--red)}
 .top .sub{color:#93a9bb}
+.brand{display:flex;align-items:center;gap:clamp(12px,2.5vw,22px)}
+.brand>div{flex:1}
+.logo{flex:none;width:clamp(56px,11vw,88px);height:auto;filter:drop-shadow(0 0 1.5px #e6eef5) drop-shadow(0 0 1px #e6eef5)}
 .board{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:20px}
 .panel{background:#07121c;border:2px solid #1f364a;border-radius:14px;padding:18px;box-shadow:inset 0 0 40px #0006}
 .lbl{font-size:13px;color:#93a9bb}
@@ -88,8 +93,10 @@ tr.us td{background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:70
 <body>
 <div id="shell">
 <header class="band top"><div class="wrap">
+  <div class="brand"><img class="logo" src="logo.png" alt="Logo HC Pilsen Wolves" width="220" height="240"><div>
   <h1>HC Pilsen Wolves · 6. třída</h1>
   <p class="sub" id="season-sub">Výsledky sezóny</p><p class="src" id="upd" style="color:#93a9bb"></p>
+  </div></div>
   <div class="board">
     <div class="panel" aria-live="polite">
       <div class="lbl" id="last-lbl">Poslední zápas</div>
