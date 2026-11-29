@@ -2,9 +2,8 @@ name: Aktualizace a zveřejnění
 
 on:
   schedule:
-    # každý den v 5:17 UTC a o víkendech navíc večer (časy v UTC)
-    - cron: "17 5 * * *"
-    - cron: "43 19 * * 0,6"
+    # každou hodinu v 17. minutě (ne přesně v celou, kdy je GitHub nejvytíženější)
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: [main]

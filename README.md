@@ -2,7 +2,7 @@
 
 Neoficiální webový přehled výsledků U12 HC Pilsen Wolves: poslední zápas se střelci branek, bilance a forma, tabulka skupiny, příští zápasy, graf úspěšnosti zápasů a seznam výsledků s filtry.
 
-Data se stahují ze stránek Českého hokeje (ceskyhokej.cz). Po zveřejnění na GitHub Pages je GitHub stahuje sám každý den ráno a o víkendech i večer.
+Data se stahují ze stránek Českého hokeje (ceskyhokej.cz). Po zveřejnění na GitHub Pages je GitHub stahuje sám každou hodinu.
 
 ## Co je ve složce
 
@@ -55,7 +55,7 @@ Tento odkaz pošli ostatním rodičům. Průběh nasazení uvidíš příkazem `
 
 ## 3. Jak se web aktualizuje
 
-- **Automaticky:** každý den v 6:17 (zimní čas) a v sobotu a neděli i ve 20:43 stáhne GitHub nové výsledky a web obnoví.
+- **Automaticky:** každou hodinu (vždy kolem 17. minuty) stáhne GitHub nové výsledky a web obnoví. GitHub může spuštění občas o pár minut až desítek minut zpozdit.
 - **Hned teď:** `gh workflow run update.yml`
 - **Úprava vzhledu:** změň `index.html`, pak `git commit -am "úprava" && git push`.
 
