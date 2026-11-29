@@ -62,6 +62,41 @@ h2{font-size:28px;margin-bottom:12px}
   @keyframes snih{to{background-position:30px 200px,30px 200px,30px 200px,30px 200px,-20px 150px,-20px 150px}}}
 .xmas{display:none;margin-top:8px;font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:18px;letter-spacing:.5px;color:var(--lit)}
 .vanoce .xmas{display:inline-block}
+/* -- vánoční motiv na celé stránce -- */
+.vanoce{--xgreen:#1f8a4c;--xflake:light-dark(#9fc0d8,#ffffff)}
+/* sníh za obsahem celé stránky */
+.vanoce body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(3px 3px at 40px 60px,var(--xflake) 60%,transparent),radial-gradient(2px 2px at 200px 140px,var(--xflake) 60%,transparent),radial-gradient(2.5px 2.5px at 120px 240px,var(--xflake) 60%,transparent),radial-gradient(2px 2px at 260px 30px,var(--xflake) 60%,transparent),
+    radial-gradient(3.5px 3.5px at 80px 120px,var(--xflake) 60%,transparent),radial-gradient(2px 2px at 300px 200px,var(--xflake) 60%,transparent);
+  background-size:320px 280px,320px 280px,320px 280px,320px 280px,420px 360px,420px 360px}
+@media(prefers-reduced-motion:no-preference){.vanoce body::before{animation:snih2 22s linear infinite}
+  @keyframes snih2{to{background-position:40px 280px,40px 280px,40px 280px,40px 280px,-30px 360px,-30px 360px}}}
+/* řetěz světýlek pod záhlavím */
+.vanoce .top{z-index:2;margin-bottom:22px}
+.vanoce .top::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 8px);height:24px;pointer-events:none;
+  background:
+    radial-gradient(ellipse 5px 8px at 18px 14px,#ff4d5e 80%,transparent 100%) 0 0/144px 24px repeat-x,
+    radial-gradient(ellipse 5px 8px at 54px 16px,#ffd84d 80%,transparent 100%) 0 0/144px 24px repeat-x,
+    radial-gradient(ellipse 5px 8px at 90px 14px,#3ccf7a 80%,transparent 100%) 0 0/144px 24px repeat-x,
+    radial-gradient(ellipse 5px 8px at 126px 16px,#5ab8ff 80%,transparent 100%) 0 0/144px 24px repeat-x,
+    linear-gradient(#3a4b5c,#3a4b5c) 0 3px/100% 2px no-repeat;
+  filter:drop-shadow(0 0 4px #fff8)}
+@media(prefers-reduced-motion:no-preference){.vanoce .top::after{animation:blik 1.6s ease-in-out infinite alternate}
+  @keyframes blik{from{filter:drop-shadow(0 0 2px #fff4) brightness(.8)}to{filter:drop-shadow(0 0 6px #fffa) brightness(1.15)}}}
+/* baňka před nadpisy */
+.vanoce h2::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.4em;vertical-align:.02em;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff9aa5,#d4102f 55%,#7d0718);box-shadow:0 -.2em 0 -.12em var(--lit)}
+.vanoce section:nth-of-type(2n) h2::before{background:radial-gradient(circle at 35% 30%,#8ff0b4,var(--xgreen) 55%,#0c4a26)}
+/* rámečky s vánočním akcentem */
+.vanoce .card{border-top:4px solid #d4102f}
+.vanoce .up>div{border-left:4px solid var(--xgreen)}
+/* zasněžené zápatí */
+.xfoot{display:none}
+.vanoce footer{position:relative;padding-top:70px!important;margin-top:20px}
+.vanoce footer::before{content:"";position:absolute;left:0;right:0;top:0;height:54px;pointer-events:none;
+  background:radial-gradient(ellipse 120px 40px at 60px 54px,light-dark(#ffffff,#dfe9f2) 98%,transparent) 0 0/240px 54px repeat-x,
+             radial-gradient(ellipse 90px 30px at 180px 54px,light-dark(#f4f8fb,#c9d7e2) 98%,transparent) 0 0/240px 54px repeat-x}
+.vanoce .xfoot{display:block;margin-bottom:8px;font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:20px;color:light-dark(#b30d29,var(--lit))}
 .board{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:20px}
 .panel{background:#07121c;border:2px solid #1f364a;border-radius:14px;padding:18px;box-shadow:inset 0 0 40px #0006}
 .lbl{font-size:13px;color:#93a9bb}
@@ -189,7 +224,7 @@ tr.us td{background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:70
   </div>
   <div class="list" id="list"></div>
 </div></section>
-<footer style="padding:24px 16px 40px;text-align:center;font-size:13px;color:var(--mut)">Neoficiální přehled · data se automaticky stahují ze stránek Českého hokeje (ceskyhokej.cz)</footer>
+<footer style="padding:24px 16px 40px;text-align:center;font-size:13px;color:var(--mut)"><div class="xfoot">🎄 Veselé Vánoce a šťastný nový rok 2027! 🎄</div>Neoficiální přehled · data se automaticky stahují ze stránek Českého hokeje (ceskyhokej.cz)</footer>
 </div>
 <script id="main">
 {
