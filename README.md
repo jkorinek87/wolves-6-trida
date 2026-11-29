@@ -1,6 +1,6 @@
-# HC Pilsen Wolves · 6. třída – přehled pro rodiče
+# HC Pilsen Wolves · U12 – přehled pro rodiče
 
-Neoficiální webový přehled výsledků 6. třídy HC Pilsen Wolves: poslední zápas se střelci branek, bilance a forma, tabulka skupiny, příští zápasy, graf úspěšnosti zápasů a seznam výsledků s filtry.
+Neoficiální webový přehled výsledků U12 HC Pilsen Wolves: poslední zápas se střelci branek, bilance a forma, tabulka skupiny, příští zápasy, graf úspěšnosti zápasů a seznam výsledků s filtry.
 
 Data se stahují ze stránek Českého hokeje (ceskyhokej.cz). Po zveřejnění na GitHub Pages je GitHub stahuje sám každý den ráno a o víkendech i večer.
 

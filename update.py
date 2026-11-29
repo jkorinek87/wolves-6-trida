@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stáhne zápasy a tabulku 6. třídy HC Pilsen Wolves z ceskyhokej.cz a uloží je do data.json.
+"""Stáhne zápasy a tabulku U12 HC Pilsen Wolves z ceskyhokej.cz a uloží je do data.json.
 
 Spuštění:  python3 update.py
 Jen standardní knihovna Pythonu 3.9+, nic se neinstaluje.
