@@ -1,0 +1,334 @@
+{
+ "team": "HC Pilsen Wolves",
+ "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+ "updated": "2026-11-28T12:15+00:00",
+ "source": "https://ceskyhokej.cz/competition/games/25?gameListWidget-filter%5Bclub%5D=136",
+ "games": [
+  {
+   "id": "182707",
+   "round": 1,
+   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "date": "2026-09-19",
+   "time": "12:35",
+   "home": "HC Pilsen Wolves",
+   "away": "HC Klatovy",
+   "hs": 10,
+   "as": 3,
+   "periods": "3:1, 5:1, 2:1",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182707"
+  },
+  {
+   "id": "182712",
+   "round": 2,
+   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "date": "2026-09-26",
+   "time": "16:00",
+   "home": "HC ŠKODA PLZEŇ",
+   "away": "HC Pilsen Wolves",
+   "hs": 10,
+   "as": 5,
+   "periods": "3:2, 1:2, 6:1",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182712"
+  },
+  {
+   "id": "182718",
+   "round": 4,
+   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "date": "2026-10-04",
+   "time": "12:05",
+   "home": "HC Pilsen Wolves",
+   "away": "HC Meteor Třemošná",
+   "hs": 5,
+   "as": 2,
+   "periods": "0:0, 3:1, 2:1",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182718"
+  },
+  {
+   "id": "182719",
+   "round": 5,
+   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "date": "2026-10-11",
+   "time": "11:00",
+   "home": "HC Strakonice",
+   "away": "HC Pilsen Wolves",
+   "hs": 3,
+   "as": 4,
+   "periods": "0:0, 1:1, 2:3",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182719"
+  },
+  {
+   "id": "182723",
+   "round": 6,
+   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "date": "2026-10-17",
+   "time": "09:50",
+   "home": "HC Pilsen Wolves",
+   "away": "IHC Králové Písek",
+   "hs": 7,
+   "as": 5,
+   "periods": "1:0, 3:2, 3:3",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182723"
+  },
+  {
+   "id": "182726",
+   "round": 7,
+   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "date": "2026-10-25",
+   "time": "09:00",
+   "home": "HC Příbram",
+   "away": "HC Pilsen Wolves",
+   "hs": 6,
+   "as": 4,
+   "periods": "1:0, 3:3, 2:1",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182726"
+  },
+  {
+   "id": "182728",
+   "round": 8,
+   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "date": "2026-10-31",
+   "time": "10:25",
+   "home": "HC Klatovy",
+   "away": "HC Pilsen Wolves",
+   "hs": 2,
+   "as": 7,
+   "periods": "0:3, 1:0, 1:4",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182728"
+  },
+  {
+   "id": "182733",
+   "round": 9,
+   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "date": "2026-11-13",
+   "time": "14:20",
+   "home": "HC Pilsen Wolves",
+   "away": "HC ŠKODA PLZEŇ",
+   "hs": 6,
+   "as": 10,
+   "periods": "2:2, 1:3, 3:5",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182733"
+  },
+  {
+   "id": "182739",
+   "round": 11,
+   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "date": "2026-11-17",
+   "time": "12:00",
+   "home": "HC Meteor Třemošná",
+   "away": "HC Pilsen Wolves",
+   "hs": 3,
+   "as": 2,
+   "periods": "1:1, 2:1, 0:0",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182739"
+  },
+  {
+   "id": "182740",
+   "round": 12,
+   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "date": "2026-11-22",
+   "time": "12:35",
+   "home": "HC Pilsen Wolves",
+   "away": "HC Strakonice",
+   "hs": 4,
+   "as": 3,
+   "periods": "0:1, 0:2, 4:0",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182740"
+  },
+  {
+   "id": "182744",
+   "round": 13,
+   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "date": "2026-11-28",
+   "time": "09:00",
+   "home": "IHC Králové Písek",
+   "away": "HC Pilsen Wolves",
+   "hs": 6,
+   "as": 4,
+   "periods": "0:1, 2:1, 4:2",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182744",
+   "goals": [
+    {
+     "time": "08:06",
+     "us": true,
+     "score": "0:1",
+     "scorer": "Jonas Pečatauskas",
+     "assists": "Adam Miroslav Karlíček, Samuel Mykjanec",
+     "situation": "5/5"
+    },
+    {
+     "time": "27:24",
+     "us": true,
+     "score": "0:2",
+     "scorer": "Samuel Mykjanec",
+     "assists": "",
+     "situation": "5/5"
+    },
+    {
+     "time": "28:21",
+     "us": false,
+     "score": "1:2",
+     "scorer": "Zdeněk Borský",
+     "assists": "Daniel Jungbauer, Lukáš Hofhanzl",
+     "situation": "5/5"
+    },
+    {
+     "time": "35:59",
+     "us": false,
+     "score": "2:2",
+     "scorer": "Karel Mošovský",
+     "assists": "Jonáš Humeník, Daniel Jungbauer",
+     "situation": "5/5"
+    },
+    {
+     "time": "41:46",
+     "us": false,
+     "score": "3:2",
+     "scorer": "Daniel Jungbauer",
+     "assists": "Zdeněk Borský",
+     "situation": "5/5"
+    },
+    {
+     "time": "43:49",
+     "us": false,
+     "score": "4:2",
+     "scorer": "Anna Marie Arnicanová",
+     "assists": "Lukáš Hofhanzl",
+     "situation": "5/5"
+    },
+    {
+     "time": "47:12",
+     "us": true,
+     "score": "4:3",
+     "scorer": "Phutiphat Vivatsurakit",
+     "assists": "Jan Hájek",
+     "situation": "5/5"
+    },
+    {
+     "time": "52:14",
+     "us": false,
+     "score": "5:3",
+     "scorer": "Daniel Jungbauer",
+     "assists": "Jonáš Humeník, Karel Mošovský",
+     "situation": "5/4"
+    },
+    {
+     "time": "53:12",
+     "us": true,
+     "score": "5:4",
+     "scorer": "Tomáš Purkrt",
+     "assists": "Matyáš Beneš",
+     "situation": "5/4"
+    },
+    {
+     "time": "57:16",
+     "us": false,
+     "score": "6:4",
+     "scorer": "Daniel Jungbauer",
+     "assists": "Šimon Kudrna, Jonáš Humeník",
+     "situation": "5/4"
+    }
+   ]
+  },
+  {
+   "id": "182747",
+   "round": 14,
+   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "date": "2026-12-05",
+   "time": "17:50",
+   "home": "HC Pilsen Wolves",
+   "away": "HC Příbram",
+   "hs": null,
+   "as": null,
+   "periods": "",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182747"
+  }
+ ],
+ "standings": {
+  "name": "Liga mladších žáků \"A\" sk. 2 2026/27",
+  "url": "https://ceskyhokej.cz/competition/standings/25",
+  "rows": [
+   {
+    "pos": 1,
+    "team": "HC ŠKODA PLZEŇ",
+    "z": "10",
+    "v": "8",
+    "r": "0",
+    "p": "2",
+    "score": "83:39",
+    "b": "16"
+   },
+   {
+    "pos": 2,
+    "team": "HC Strakonice",
+    "z": "11",
+    "v": "7",
+    "r": "1",
+    "p": "3",
+    "score": "57:32",
+    "b": "15"
+   },
+   {
+    "pos": 3,
+    "team": "HC Meteor Třemošná",
+    "z": "11",
+    "v": "5",
+    "r": "3",
+    "p": "3",
+    "score": "50:46",
+    "b": "13"
+   },
+   {
+    "pos": 4,
+    "team": "HC Pilsen Wolves",
+    "z": "11",
+    "v": "6",
+    "r": "0",
+    "p": "5",
+    "score": "58:53",
+    "b": "12"
+   },
+   {
+    "pos": 5,
+    "team": "HC Příbram",
+    "z": "10",
+    "v": "3",
+    "r": "1",
+    "p": "6",
+    "score": "59:58",
+    "b": "7"
+   },
+   {
+    "pos": 6,
+    "team": "IHC Králové Písek",
+    "z": "10",
+    "v": "3",
+    "r": "0",
+    "p": "7",
+    "score": "39:77",
+    "b": "6"
+   },
+   {
+    "pos": 7,
+    "team": "HC Klatovy",
+    "z": "9",
+    "v": "1",
+    "r": "1",
+    "p": "7",
+    "score": "38:79",
+    "b": "3"
+   }
+  ]
+ }
+}
