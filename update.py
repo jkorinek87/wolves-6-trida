@@ -107,7 +107,8 @@ class Flat(HTMLParser):
 
 GAME_RE = re.compile(r"^(?P<home>.+?) - (?P<away>.+?) (?P=home) (?P<rest>.*)$")
 DATE_RE = re.compile(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})(?:,?\s*(\d{1,2}:\d{2}))?")
-SCORE_RE = re.compile(r"^\S+ (\d{1,2}) (\d{1,2}) \S+ ")
+SCORE_RE = re.compile(r"^(\d{1,2}) (\d{1,2}) ")   # skóre stojí hned za jménem domácích
+LIVE_RE = re.compile(r"třetin|přestávk|probíhá", re.I)  # zápas se právě hraje
 PER_RE = re.compile(r"((?:\d{1,2}:\d{1,2})(?:,\s*\d{1,2}:\d{1,2})+)")
 
 
@@ -122,6 +123,9 @@ def parse_game(gid, text, rnd, comp):
     rest_before_date = rest[: rest.find(d.group(0))] if d.group(0) in rest else rest
     s = SCORE_RE.match(rest_before_date + " ")
     per = PER_RE.search(rest_before_date)
+    # odehraný = má skóre i výsledky třetin a neběží; budoucí zápasy mají jen "0 0"
+    if not per or LIVE_RE.search(rest):
+        s = None
     kind = ""
     if re.search(r"\b(sn|SN|nájezd)", rest_before_date):
         kind = "SN"
