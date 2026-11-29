@@ -7,6 +7,8 @@
 <meta name="description" content="Neoficiální přehled výsledků U12 HC Pilsen Wolves pro rodiče">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
+<script>/* vánoční ozdoba loga: ?ozdoba=rohy = sobí parohy, jinak čepice */
+try{if(new URLSearchParams(location.search).get('ozdoba')==='rohy')document.documentElement.dataset.ozdoba='rohy'}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap">
 <style id="css">
 /* VOICE: sportovní, věcné, rychlé na čtení u mantinelu
@@ -29,6 +31,24 @@ h2{font-size:28px;margin-bottom:12px}
 .brand{display:flex;align-items:center;gap:clamp(12px,2.5vw,22px)}
 .brand>div{flex:1}
 .logo{flex:none;width:clamp(96px,16vw,140px);height:auto;filter:drop-shadow(0 0 1.5px #e6eef5) drop-shadow(0 0 1px #e6eef5)}
+/* ===== VÁNOČNÍ VERZE ===== */
+.xlogo{flex:none;position:relative;display:block;isolation:isolate}
+.xlogo .logo{display:block;position:relative;z-index:1}
+.xlogo svg{position:absolute;pointer-events:none;overflow:visible}
+.xlogo .hat{z-index:2;width:74%;left:20%;top:-19%;transform:rotate(9deg);filter:drop-shadow(0 3px 3px #0007)}
+.xlogo .antlers{z-index:0;width:136%;left:-18%;top:-34%}
+:root[data-ozdoba=rohy] .xlogo .hat,:root:not([data-ozdoba=rohy]) .xlogo .antlers{display:none}
+:root[data-ozdoba=rohy] .brand{padding-top:clamp(28px,6vw,48px)}
+.brand{padding-top:clamp(14px,3vw,24px)}
+.top{position:relative;border-bottom:8px solid;border-image:repeating-linear-gradient(-45deg,var(--red) 0 12px,#f4f7fa 12px 24px) 8}
+.top>.wrap{position:relative;z-index:1}
+.top::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(2.5px 2.5px at 30px 40px,#fff 60%,transparent),radial-gradient(2px 2px at 140px 110px,#fff 60%,transparent),radial-gradient(3px 3px at 90px 170px,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 180px 20px,#fff 60%,transparent),
+    radial-gradient(2px 2px at 60px 90px,#dbe9f5 60%,transparent),radial-gradient(1.5px 1.5px at 230px 150px,#fff 60%,transparent);
+  background-size:240px 200px,240px 200px,240px 200px,240px 200px,170px 150px,170px 150px}
+@media(prefers-reduced-motion:no-preference){.top::before{animation:snih 14s linear infinite}
+  @keyframes snih{to{background-position:30px 200px,30px 200px,30px 200px,30px 200px,-20px 150px,-20px 150px}}}
+.xmas{display:inline-block;margin-top:8px;font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:18px;letter-spacing:.5px;color:var(--lit)}
 .board{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:20px}
 .panel{background:#07121c;border:2px solid #1f364a;border-radius:14px;padding:18px;box-shadow:inset 0 0 40px #0006}
 .lbl{font-size:13px;color:#93a9bb}
@@ -99,8 +119,29 @@ tr.us td{background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:70
 <body>
 <div id="shell">
 <header class="band top"><div class="wrap">
-  <div class="brand"><img class="logo" src="logo.png" alt="Logo HC Pilsen Wolves" width="220" height="240"><div>
+  <div class="brand"><span class="xlogo">
+    <svg class="antlers" viewBox="0 0 200 110" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g id="paroh">
+          <path d="M66 104 C58 78 46 56 30 34 C24 25 20 16 20 6 M48 64 C38 60 26 60 14 54 M38 44 C42 32 46 22 54 12 M30 34 C22 32 14 28 8 20" stroke="#e6eef5" stroke-width="13"/>
+          <path d="M66 104 C58 78 46 56 30 34 C24 25 20 16 20 6 M48 64 C38 60 26 60 14 54 M38 44 C42 32 46 22 54 12 M30 34 C22 32 14 28 8 20" stroke="#8a5a2e" stroke-width="8"/>
+          <path d="M62 92 C56 76 48 62 38 48" stroke="#b07a46" stroke-width="2.5"/>
+        </g>
+        <use href="#paroh" transform="translate(200 0) scale(-1 1)"/>
+      </g>
+    </svg>
+    <img class="logo" src="logo.png" alt="Logo HC Pilsen Wolves ve vánočním" width="220" height="240">
+    <svg class="hat" viewBox="0 0 120 92" aria-hidden="true">
+      <path d="M14 70 C18 38 40 12 72 8 C96 5 112 22 114 46 C106 36 96 31 88 33 C80 35 84 52 104 70 Z" fill="#d4102f" stroke="#e6eef5" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M30 64 C36 40 52 22 72 16" fill="none" stroke="#ff4d6a" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+      <path d="M88 33 C80 35 84 52 104 70 L96 70 C82 56 76 42 84 34 Z" fill="#9c0a22"/>
+      <circle cx="113" cy="48" r="10" fill="#f4f7fa" stroke="#cfd8e0" stroke-width="1.5"/>
+      <rect x="4" y="62" width="112" height="22" rx="11" fill="#f4f7fa" stroke="#cfd8e0" stroke-width="1.5"/>
+      <path d="M16 70 q4 -3 8 0 M34 76 q4 -3 8 0 M54 69 q4 -3 8 0 M74 76 q4 -3 8 0 M94 70 q4 -3 8 0" fill="none" stroke="#cfd8e0" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </span><div>
   <h1>HC Pilsen Wolves · U12</h1>
+  <span class="xmas">❄ Veselé Vánoce a hodně gólů v novém roce ❄</span>
   <p class="sub" id="season-sub">Výsledky sezóny</p><p class="src" id="upd" style="color:#93a9bb"></p>
   </div></div>
   <div class="board">
