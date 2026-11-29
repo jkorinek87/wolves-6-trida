@@ -28,7 +28,7 @@ h2{font-size:28px;margin-bottom:12px}
 .top .sub{color:#93a9bb}
 .brand{display:flex;align-items:center;gap:clamp(12px,2.5vw,22px)}
 .brand>div{flex:1}
-.logo{flex:none;width:clamp(80px,16vw,140px);height:auto;filter:drop-shadow(0 0 1.5px #e6eef5) drop-shadow(0 0 1px #e6eef5)}
+.logo{flex:none;width:clamp(96px,16vw,140px);height:auto;filter:drop-shadow(0 0 1.5px #e6eef5) drop-shadow(0 0 1px #e6eef5)}
 .board{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:20px}
 .panel{background:#07121c;border:2px solid #1f364a;border-radius:14px;padding:18px;box-shadow:inset 0 0 40px #0006}
 .lbl{font-size:13px;color:#93a9bb}
@@ -85,6 +85,7 @@ tr.us td{background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:70
 .dlg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px}.dlg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .fig{position:relative;height:240px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:760px){.succ{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.logo{width:min(30vw,130px)}}  /* na mobilu větší logo */
 /* graf úspěšnosti uvnitř tmavého rámečku bilance */
 .panel .donutc{margin-top:10px}
 .panel .donut{width:170px;height:170px;--line:#1f364a}
