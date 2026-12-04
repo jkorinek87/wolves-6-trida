@@ -1,7 +1,7 @@
 {
  "team": "HC Pilsen Wolves",
  "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
- "updated": "2026-12-04T22:02+00:00",
+ "updated": "2026-12-04T23:06+00:00",
  "source": "https://ceskyhokej.cz/competition/games/25?gameListWidget-filter%5Bclub%5D=136",
  "games": [
   {
@@ -242,8 +242,8 @@
   },
   {
    "id": "182747",
-   "round": 14,
-   "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
+   "round": null,
+   "competition": "",
    "date": "2026-12-05",
    "time": "17:50",
    "home": "HC Pilsen Wolves",
