@@ -311,10 +311,12 @@ function render(){
   $('table').innerHTML=ts.length?ts.map(t=>`<div class="src" style="margin-bottom:6px">${esc(t.name)}</div><div class="scroll"><table><thead><tr><th>#</th><th>Tým</th><th>Z</th><th>V</th><th>R</th><th>P</th><th>Skóre</th><th>B</th></tr></thead><tbody>${
     t.rows.map((r,i)=>`<tr class="${/Wolves/.test(r[0])?'us':''}"><td>${i+1}.</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="src">Stav k ${esc(fmt(t.updated))} · <a href="${esc(t.src)}" target="_blank" rel="noopener">${esc(t.srcName)}</a></p>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">'):'<p class="src">Tabulka zatím není.</p>';
-  // příští
-  $('upcoming').innerHTML=next.length?next.slice(0,5).map(m=>`<div><div class="when">${esc(dow(m.date))} ${esc(fmt(m.date).replace(/ \d{4}$/,''))}<br><span class="src">${esc(m.time||'')}</span></div>
-    <div><b>${m.venue==='H'?'Wolves – '+esc(m.opp):esc(m.opp)+' – Wolves'}</b><div class="src">${m.venue==='H'?'doma':'venku'} · ${esc(compShort(m.comp))}${m.round?' · '+esc(m.round)+'. kolo':''}</div></div></div>`).join('')
-    :'<div><span class="src">Žádný naplánovaný zápas.</span></div>';
+  // příští: nejbližší zápas z každé soutěže (svaz a CCM liga), nejdřívější nahoře
+  const nextComps=['Svaz',...new Set(state.matches.map(m=>compShort(m.comp)))].filter((c,i,a)=>a.indexOf(c)===i&&(!comp||c===comp));
+  const nextRows=nextComps.map(c=>({c,m:next.find(m=>compShort(m.comp)===c)})).sort((a,b)=>!a.m?1:!b.m?-1:-byDate(a.m,b.m));
+  $('upcoming').innerHTML=nextRows.map(({c,m})=>m?`<div><div class="when">${esc(dow(m.date))} ${esc(fmt(m.date).replace(/ \d{4}$/,''))}<br><span class="src">${esc(m.time||'')}</span></div>
+    <div><b>${m.venue==='H'?'Wolves – '+esc(m.opp):esc(m.opp)+' – Wolves'}</b><div class="src">${m.venue==='H'?'doma':'venku'} · ${esc(compShort(m.comp))}${m.round?' · '+esc(m.round)+'. kolo':''}</div></div></div>`
+    :`<div><div class="when">—</div><div><b>${esc(c)}</b><div class="src">Další zápas zatím není naplánovaný.</div></div></div>`).join('');
   // seznam
   const q=$('t-q').value.trim().toLowerCase(),rf=$('t-res').value;
   const list=done.filter(m=>(!rf||res(m)===rf)&&(!q||(m.opp+' '+(m.comp||'')+' '+(m.note||'')).toLowerCase().includes(q)));
