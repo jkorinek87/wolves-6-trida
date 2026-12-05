@@ -108,23 +108,28 @@ class Flat(HTMLParser):
 GAME_RE = re.compile(r"^(?P<home>.+?) - (?P<away>.+?) (?P=home) (?P<rest>.*)$")
 DATE_RE = re.compile(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})(?:,?\s*(\d{1,2}:\d{2}))?")
 SCORE_RE = re.compile(r"^(\d{1,2}) (\d{1,2}) ")   # skóre stojí hned za jménem domácích
-LIVE_RE = re.compile(r"třetin|přestávk|probíhá", re.I)  # zápas se právě hraje
+# zápas se právě hraje (např. "2. třetina", "přestávka", "LIVE")
+LIVE_RE = re.compile(r"\d\.\s*třetin|prodloužení|nájezd|přestávk|probíhá|\bLIVE\b|\bŽIVĚ\b", re.I)
 PER_RE = re.compile(r"((?:\d{1,2}:\d{1,2})(?:,\s*\d{1,2}:\d{1,2})+)")
 
 
-def parse_game(gid, text, rnd, comp):
+def parse_game(gid, text, rnd, comp, day=None):
     t = re.sub(r"\s*arrow\s*$", "", text)
     m = GAME_RE.match(t)
-    d = DATE_RE.search(t)
+    own_date = DATE_RE.search(t)
+    d = own_date or day               # rozehraný zápas nemá v textu datum, bere se z nadpisu dne
     if not m or not d:
         print(f"  ! nerozpoznaný zápas {gid}: {t[:90]}", file=sys.stderr)
         return None
     home, away, rest = m.group("home"), m.group("away"), m.group("rest")
     rest_before_date = rest[: rest.find(d.group(0))] if d.group(0) in rest else rest
+    # rozehraný = v textu chybí datum a je tam stav hry; dohraný zápas v prodloužení
+    # nebo na nájezdy datum má, takže se za rozehraný omylem nepovažuje
+    live = own_date is None and bool(LIVE_RE.search(rest_before_date))
     s = SCORE_RE.match(rest_before_date + " ")
     per = PER_RE.search(rest_before_date)
     # odehraný = má skóre i výsledky třetin a neběží; budoucí zápasy mají jen "0 0"
-    if not per or LIVE_RE.search(rest):
+    if live or not per:
         s = None
     kind = ""
     if re.search(r"\b(sn|SN|nájezd)", rest_before_date):
@@ -144,6 +149,7 @@ def parse_game(gid, text, rnd, comp):
         "periods": per.group(1) if (s and per) else "",
         "type": kind if s else "",
         "url": f"{BASE}/game/detail/{gid}",
+        "live": live,
     }
 
 
@@ -153,15 +159,18 @@ def scrape_games():
         url = GAMES_URL.format(c=COMPETITION_ID, club=CLUB_ID) if p == 1 else PAGE_URL.format(c=COMPETITION_ID, p=p, club=CLUB_ID)
         f = Flat()
         f.feed(get(url))
-        rnd, comp, new = None, "", 0
+        rnd, comp, new, day = None, "", 0, None
         for tok in f.tokens:
             if tok[0] == "text":
+                dm = DATE_RE.search(tok[1])
+                if dm and not dm.group(4):        # nadpis dne (datum bez času)
+                    day = dm
                 m = re.search(r"(\d+)\.\s*kolo(?:\s*-\s*(.+))?", tok[1])
                 if m:
                     rnd = int(m.group(1))
                     comp = (m.group(2) or comp).strip()
             elif tok[0] == "game" and tok[1] not in seen:
-                g = parse_game(tok[1], tok[2], rnd, comp)
+                g = parse_game(tok[1], tok[2], rnd, comp, day)
                 if g and TEAM in (g["home"], g["away"]):
                     seen.add(tok[1])
                     games.append(g)

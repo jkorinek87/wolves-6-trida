@@ -234,7 +234,7 @@ let state={matches:[],tables:[]};
 // Převod dat ze souboru data.json (vytváří ho update.py) do podoby, se kterou stránka pracuje.
 function fromJson(d){
   const T=d.team||'HC Pilsen Wolves',comp=d.competition?'Svaz – '+d.competition:'Svaz';
-  const matches=(d.games||[]).map(g=>{const home=g.home===T,pl=g.hs!==null&&g.hs!==undefined;return {id:g.id,date:g.date,time:g.time||'',venue:home?'H':'A',opp:home?g.away:g.home,
+  const matches=(d.games||[]).map(g=>{const home=g.home===T,pl=g.hs!==null&&g.hs!==undefined;return {id:g.id,date:g.date,time:g.live?'hraje se':(g.time||''),venue:home?'H':'A',opp:home?g.away:g.home,
     us:pl?(home?g.hs:g.as):null,them:pl?(home?g.as:g.hs):null,type:g.type||'',comp,round:g.round,
     per:g.periods||'',note:'',src:g.url||'',goals:Array.isArray(g.goals)?g.goals.map(x=>({t:x.time,side:x.us?'us':'them',by:x.scorer,ast:x.assists,sit:x.situation})):undefined}});
   const st=d.standings,tables=st&&Array.isArray(st.rows)?[{name:st.name||d.competition||'',src:st.url||'',updated:(d.updated||'').slice(0,10),rows:st.rows.map(r=>[r.team,r.z,r.v,r.r,r.p,r.score,r.b])}]:[];
