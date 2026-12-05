@@ -12,6 +12,17 @@ import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from datetime import timedelta
+import os
+
+
+def prague_now():
+    """Aktuální čas v Praze (GitHub běží v UTC)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Europe/Prague")).replace(tzinfo=None)
+    except Exception:                       # bez databáze časových pásem: zimní čas UTC+1
+        return (datetime.now(timezone.utc) + timedelta(hours=1)).replace(tzinfo=None)
 
 COMPETITION_ID = 25            # Liga mladších žáků "A" sk. 2 2026/27
 CLUB_ID = 136                  # HC Pilsen Wolves
@@ -135,14 +146,22 @@ def parse_game(gid, text, rnd, comp, day=None):
     rest_before_date = rest[: rest.find(d.group(0))] if d.group(0) in rest else rest
     # rozehraný = v textu chybí datum a je tam stav hry; dohraný zápas v prodloužení
     # nebo na nájezdy datum má, takže se za rozehraný omylem nepovažuje
-    live = own_date is None and bool(LIVE_RE.search(rest_before_date))
+    lm = LIVE_RE.search(rest_before_date) if own_date is None else None
+    live = bool(lm)
     s = SCORE_RE.match(rest_before_date + " ")
     per = PER_RE.search(rest_before_date)
-    # odehraný = má skóre i výsledky třetin a neběží; budoucí zápasy mají jen "0 0"
-    if live or not per:
+    # odehraný = má skóre i výsledky třetin; budoucí zápasy mají jen "0 0";
+    # rozehraný si průběžné skóre ponechá (na webu s nápisem "hraje se")
+    if not live and not per:
         s = None
+    state = ""
+    if live:
+        sm = re.search(r"\d\.\s*třetin\w*|prodloužení|nájezdy?|přestávka", rest_before_date, re.I)
+        state = sm.group(0) if sm else lm.group(0)
     kind = ""
-    if re.search(r"\b(sn|SN|nájezd)", rest_before_date):
+    if live:
+        pass
+    elif re.search(r"\b(sn|SN|nájezd)", rest_before_date):
         kind = "SN"
     elif re.search(r"\b(pp|PP|prodl)", rest_before_date):
         kind = "P"
@@ -156,10 +175,11 @@ def parse_game(gid, text, rnd, comp, day=None):
         "away": away,
         "hs": int(s.group(1)) if s else None,
         "as": int(s.group(2)) if s else None,
-        "periods": per.group(1) if (s and per) else "",
+        "periods": per.group(1) if (s and per and not live) else "",
         "type": kind if s else "",
         "url": f"{BASE}/game/detail/{gid}",
         "live": live,
+        "state": state,
     }
 
 
@@ -296,7 +316,7 @@ def scrape_ccm_goals(gid):
 def scrape_ccm():
     """Zápasy Wolves a tabulka jejich skupiny v CCM Tournament League."""
     api = f"{CCM_HOST}/api/v2/solutions/{CCM_SOLUTION}"
-    today = datetime.now().date().isoformat()
+    today = prague_now().date().isoformat()
     seasons = get_json(f"{api}/seasons")
     season = next((s for s in seasons if s["StartingDate"][:10] <= today <= s["EndingDate"][:10]), None) \
         or max(seasons, key=lambda s: s["StartingDate"])
@@ -316,7 +336,11 @@ def scrape_ccm():
         us_home = x["LocalTeamId"] == CCM_TEAM_ID
         group = group or (x["LocalDivision"] if us_home else x["VisitorDivision"])
         fin = played(x)
-        live = not fin and x.get("StatusId") not in (None, 1, 3)
+        # rozehraný = dnešní, nedohraný a už má stav hry nebo nějaký gól
+        live = (not fin and x["Date"][:10] == today
+                and (x.get("StatusId") not in (None, 1) or bool(x.get("LocalResult") or x.get("VisitorResult"))))
+        per = x.get("PeriodId") or 0
+        state = (f"{per}. třetina" if 1 <= per <= 3 else "prodloužení" if per == 4 else "nájezdy" if per == 5 else "") if live else ""
         games.append({
             "id": f"ccm-{x['Id']}",
             "round": None,
@@ -325,13 +349,14 @@ def scrape_ccm():
             "time": (x.get("StartTime") or "")[:5],
             "home": TEAM if us_home else x["LocalTeamName"],
             "away": x["VisitorTeamName"] if us_home else TEAM,
-            "hs": x["LocalResult"] if fin else None,
-            "as": x["VisitorResult"] if fin else None,
+            "hs": x["LocalResult"] if (fin or live) else None,
+            "as": x["VisitorResult"] if (fin or live) else None,
             "periods": "",
             "type": kind(x) if fin else "",
             "place": x.get("SportCenterName") or "",
             "url": f"{CCM_HOST}/scores/game-{x['Id']}",
             "live": live,
+            "state": state,
         })
     games.sort(key=lambda g: (g["date"], g["time"]))
     # dva zápasy Wolves ve stejný den a stejný čas = liga čas ještě nezadala (výchozí 8:00) → čas nezobrazovat
@@ -348,7 +373,7 @@ def scrape_ccm():
             old = {g["id"]: g.get("goals") for g in (json.loads(OUT.read_text("utf-8")).get("ccm") or {}).get("games", [])}
         except Exception:
             old = {}
-        recent = (datetime.now().date().toordinal() - 3)
+        recent = prague_now().date().toordinal() - 3
         for g in games:
             if g["hs"] is None:
                 continue
@@ -404,34 +429,42 @@ def scrape_ccm():
     rows = [{"pos": i + 1, "team": t["team"], "z": str(t["z"]), "v": str(t["v"]), "r": str(t["r"]), "p": str(t["p"]),
              "score": f"{t['gf']}:{t['ga']}", "b": str(t["b"])} for i, t in enumerate(order)]
     name = f"{CCM_NAME} U12 · {(group or '').replace('2015 - Group', 'skupina')} {season['Name'].replace('-', '/')}".strip()
-    return {"competition": CCM_NAME, "games": games,
+    return {"competition": CCM_NAME, "games": games, "team_id": CCM_TEAM_ID,
             "standings": {"name": name, "rows": rows, "url": CCM_PAGE} if rows else None}
 
 
-def main():
-    print("Stahuji zápasy…")
-    games = scrape_games()
-    print("Stahuji tabulku…")
-    standings = scrape_standings()
-    if not games:
-        sys.exit("Nenašel jsem žádné zápasy – data.json nechávám beze změny.")
-    if not standings:
-        print("  ! tabulku se nepodařilo najít, ponechávám starou", file=sys.stderr)
-        try:
-            standings = json.loads(OUT.read_text("utf-8")).get("standings")
-        except Exception:
-            standings = None
-    played = [g for g in games if g["hs"] is not None]
-    if SHOW_SCORERS and played:
-        last = played[-1]
-        print(f"Stahuji branky posledního zápasu ({last['date']})…")
-        try:
-            last["goals"] = scrape_goals(last)
-            print(f"  {len(last['goals'])} branek")
-        except Exception as e:
-            print(f"  ! branky se nepodařilo stáhnout: {e}", file=sys.stderr)
-    ccm = None
-    if CCM:
+def load_old():
+    try:
+        return json.loads(OUT.read_text("utf-8"))
+    except Exception:
+        return {}
+
+
+def main(parts=("svaz", "ccm")):
+    """parts: co stáhnout – "svaz", "ccm" nebo obojí; zbytek se převezme z minulého data.json."""
+    old = load_old()
+    games, standings = old.get("games") or [], old.get("standings")
+    if "svaz" in parts:
+        print("Stahuji zápasy…")
+        games = scrape_games()
+        print("Stahuji tabulku…")
+        standings = scrape_standings()
+        if not games:
+            sys.exit("Nenašel jsem žádné zápasy – data.json nechávám beze změny.")
+        if not standings:
+            print("  ! tabulku se nepodařilo najít, ponechávám starou", file=sys.stderr)
+            standings = old.get("standings")
+        played = [g for g in games if g["hs"] is not None]
+        if SHOW_SCORERS and played:
+            last = played[-1]
+            print(f"Stahuji branky posledního zápasu ({last['date']})…")
+            try:
+                last["goals"] = scrape_goals(last)
+                print(f"  {len(last['goals'])} branek")
+            except Exception as e:
+                print(f"  ! branky se nepodařilo stáhnout: {e}", file=sys.stderr)
+    ccm = old.get("ccm")
+    if CCM and "ccm" in parts:
         print("Stahuji CCM ligu…")
         try:
             ccm = scrape_ccm()
@@ -439,23 +472,66 @@ def main():
             print(f"  {len(ccm['games'])} zápasů ({done} odehraných), tabulka: {len((ccm['standings'] or {}).get('rows', []))} týmů")
         except Exception as e:
             print(f"  ! CCM ligu se nepodařilo stáhnout ({e}), ponechávám stará data", file=sys.stderr)
-            try:
-                ccm = json.loads(OUT.read_text("utf-8")).get("ccm")
-            except Exception:
-                ccm = None
-    comp = next((g["competition"] for g in games if g["competition"]), "")
+    now = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    comp = next((g["competition"] for g in games if g.get("competition")), old.get("competition", ""))
     data = {
         "team": TEAM,
         "competition": comp,
-        "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+        # "updated" = poslední úplná (hodinová) aktualizace, "live_updated" = poslední stažení během zápasu
+        "updated": now if set(parts) >= {"svaz", "ccm"} else old.get("updated", now),
+        "live_updated": now,
         "source": GAMES_URL.format(c=COMPETITION_ID, club=CLUB_ID),
         "games": games,
         "standings": standings,
         "ccm": ccm,
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
-    print(f"Hotovo: {len(games)} zápasů ({len(played)} odehraných), uloženo do {OUT.name}.")
+    print(f"Hotovo ({' + '.join(parts)}): svaz {len(games)} zápasů, CCM {len((ccm or {}).get('games') or [])} zápasů, uloženo do {OUT.name}.")
+
+
+def match_window(g, now):
+    """Je teď "doba utkání" tohoto zápasu? Hraje se, nebo 15 min před začátkem až 2,5 h po něm;
+    u zápasu bez známého času (CCM turnaje) dnes 7–20 h."""
+    if g.get("live"):
+        return True
+    if g.get("date") != now.date().isoformat() or g.get("hs") is not None:
+        return False                                   # jiný den, nebo už dohraný
+    if g.get("time"):
+        start = datetime.fromisoformat(f"{g['date']}T{g['time']}")
+        return start - timedelta(minutes=15) <= now <= start + timedelta(minutes=150)
+    return 7 <= now.hour < 20
+
+
+def what_to_update():
+    """Co stáhnout při tomto (15minutovém) spuštění: jednou za hodinu všechno,
+    jinak jen soutěž, jejíž zápas se právě hraje. Vrací (seznam částí, důvod)."""
+    d = load_old()
+    if not d:
+        return ["svaz", "ccm"], "data.json chybí"
+    try:
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(d["updated"])
+        if age > timedelta(minutes=55):
+            return ["svaz", "ccm"], f"hodinová aktualizace (poslední před {int(age.total_seconds() // 60)} min)"
+    except Exception:
+        return ["svaz", "ccm"], "neznámý čas poslední aktualizace"
+    now = prague_now()
+    parts, why = [], []
+    for part, gs in (("svaz", d.get("games") or []), ("ccm", (d.get("ccm") or {}).get("games") or [])):
+        hit = next((g for g in gs if match_window(g, now)), None)
+        if hit:
+            parts.append(part)
+            why.append(f"{part}: {hit['home']} – {hit['away']}{' (hraje se)' if hit.get('live') else ''}")
+    return parts, ("doba utkání – " + "; ".join(why)) if parts else "mimo zápas, poslední aktualizace je čerstvá"
 
 
 if __name__ == "__main__":
-    main()
+    if "--check" in sys.argv:              # jen rozhodnutí pro GitHub (spouští se každých 15 minut)
+        parts, why = what_to_update()
+        print(("STAHUJI " + " + ".join(parts) + " – " if parts else "NESTAHUJI – ") + why)
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write(f"run={'true' if parts else 'false'}\nparts={','.join(parts)}\n")
+    else:
+        # --parts=svaz / --parts=ccm stáhne jen jednu soutěž, bez parametru obě
+        arg = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--parts=")), "")
+        main(tuple(p for p in arg.split(",") if p) or ("svaz", "ccm"))

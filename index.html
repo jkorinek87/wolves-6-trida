@@ -115,6 +115,10 @@ h2{font-size:28px;margin-bottom:12px}
 .rec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
 .rec div{text-align:center}.rec .num{font-size:40px;color:var(--lit)}
 .form{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+/* rozehraný zápas */
+.livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px;box-shadow:0 0 0 0 #e6394699}
+@media(prefers-reduced-motion:no-preference){.livedot{animation:pulz 1.6s ease-out infinite}@keyframes pulz{to{box-shadow:0 0 0 8px #e6394600}}}
+.livesc{font-family:"Saira Condensed",sans-serif;font-size:20px;color:var(--red);margin-left:4px}
 .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
 .W{background:var(--win)}.L{background:var(--lose)}.D{background:var(--draw)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -253,15 +257,17 @@ function fromJson(d){
   const T=d.team||'HC Pilsen Wolves',upd=(d.updated||'').slice(0,10);
   const conv=(games,comp)=>(games||[]).map(g=>{const home=g.home===T,pl=g.hs!==null&&g.hs!==undefined;return {id:g.id,date:g.date,time:g.live?'hraje se':(g.time||''),venue:home?'H':'A',opp:home?g.away:g.home,
     us:pl?(home?g.hs:g.as):null,them:pl?(home?g.as:g.hs):null,type:g.type||'',comp,round:g.round,
+    live:!!g.live,state:g.state||'',
     per:g.periods||'',note:g.place?'místo: '+g.place:'',src:g.url||'',goals:Array.isArray(g.goals)?g.goals.map(x=>({t:x.time,side:x.us?'us':'them',by:x.scorer,ast:x.assists,sit:x.situation,o:x.order})):undefined}});
   const tbl=(st,comp,srcName,fallback)=>st&&Array.isArray(st.rows)?[{comp,srcName,name:st.name||fallback||'',src:st.url||'',updated:upd,rows:st.rows.map(r=>[r.team,r.z,r.v,r.r,r.p,r.score,r.b])}]:[];
   const svaz=d.competition?'Svaz – '+d.competition:'Svaz',c=d.ccm||{},ccm=c.competition||'CCM liga';
   const matches=[...conv(d.games,svaz),...conv(c.games,ccm)];
   const tables=[...tbl(d.standings,'Svaz','ceskyhokej.cz',d.competition),...tbl(c.standings,ccm,'ccmleague.cz',ccm)];
-  return {matches,tables,updated:upd};
+  return {matches,tables,updated:upd,liveUpdated:d.live_updated||''};
 }
 
-const played=m=>m.us!==null&&m.us!==undefined&&m.us!=='';
+// odehraný = má skóre a už se nehraje (rozehraný se do bilance nepočítá)
+const played=m=>m.us!==null&&m.us!==undefined&&m.us!==''&&!m.live;
 const res=m=>m.us>m.them?'W':m.us<m.them?'L':'D';
 const seasonOf=d=>{const [y,mo]=d.split('-').map(Number);const s=mo>=8?y:y-1;return s+'/'+String(s+1).slice(2)};
 const fmt=d=>{const [y,m,dd]=d.split('-');return Number(dd)+'. '+Number(m)+'. '+y};
@@ -314,8 +320,14 @@ function render(){
   const next=scoped.filter(m=>!played(m)).sort((a,b)=>-byDate(a,b));
   $('season-sub').textContent=(season==='*'?'Všechny sezóny':'Sezóna '+season)+(comp?' · '+comp:'');
   $('upd').textContent=state.updated?'Data stažena '+fmt(state.updated)+' z ceskyhokej.cz a ccmleague.cz':'';
-  const last=done[0];
-  if(last){
+  const last=done[0],liveM=scoped.filter(m=>m.live).sort(byDate)[0];
+  $('last-lbl').innerHTML=liveM?'<span class="livedot"></span>Právě se hraje':'Poslední zápas';
+  if(liveM){
+    const home=liveM.venue==='H',L=home?'Wolves':liveM.opp,R=home?liveM.opp:'Wolves',a=home?liveM.us:liveM.them,b=home?liveM.them:liveM.us;
+    const t=state.liveUpdated?new Date(state.liveUpdated):null;
+    $('last').innerHTML=`<div class="score"><div class="team">${esc(L)}</div><div class="digits">${esc(a??0)}:${esc(b??0)}</div><div class="team">${esc(R)}</div></div>
+      <div class="meta"><b style="color:var(--red)">hraje se</b>${liveM.state?' · '+esc(liveM.state):''} · ${esc(compShort(liveM.comp))}${t&&!isNaN(t)?' · stav v '+t.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):''}</div>${goalList(liveM)}`;
+  }else if(last){
     const home=last.venue==='H',L=home?'Wolves':last.opp,R=home?last.opp:'Wolves',a=home?last.us:last.them,b=home?last.them:last.us;
     $('last').innerHTML=`<div class="score"><div class="team">${esc(L)}</div><div class="digits">${esc(a)}:${esc(b)}</div><div class="team">${esc(R)}</div></div>
       <div class="meta">${esc(fmt(last.date))} · ${resWord[res(last)]}${last.type?' '+typeTxt(last.type):''} · ${esc(compShort(last.comp))}</div>${goalList(last)}`;
@@ -338,8 +350,8 @@ function render(){
   const nextRows=nextComps.flatMap(c=>{const f=next.find(m=>compShort(m.comp)===c);
     return f?next.filter(m=>compShort(m.comp)===c&&m.date===f.date).map(m=>({c,m})):[{c,m:null}]})
     .sort((a,b)=>!a.m?1:!b.m?-1:-byDate(a.m,b.m));
-  $('upcoming').innerHTML=nextRows.map(({c,m})=>m?`<div><div class="when">${esc(dow(m.date))} ${esc(fmt(m.date).replace(/ \d{4}$/,''))}<br><span class="src">${esc(m.time||'')}</span></div>
-    <div><b>${m.venue==='H'?'Wolves – '+esc(m.opp):esc(m.opp)+' – Wolves'}</b><div class="src">${m.venue==='H'?'doma':'venku'} · ${esc(compShort(m.comp))}${m.round?' · '+esc(m.round)+'. kolo':''}</div></div></div>`
+  $('upcoming').innerHTML=nextRows.map(({c,m})=>m?`<div><div class="when">${esc(dow(m.date))} ${esc(fmt(m.date).replace(/ \d{4}$/,''))}<br><span class="src">${m.live?'<span class="livedot"></span>hraje se':esc(m.time||'')}</span></div>
+    <div><b>${m.venue==='H'?'Wolves – '+esc(m.opp):esc(m.opp)+' – Wolves'}</b>${m.live?` <b class="livesc">${esc(m.venue==='H'?m.us:m.them)}:${esc(m.venue==='H'?m.them:m.us)}</b>`:''}<div class="src">${m.venue==='H'?'doma':'venku'} · ${esc(compShort(m.comp))}${m.round?' · '+esc(m.round)+'. kolo':''}</div></div></div>`
     :`<div><div class="when">—</div><div><b>${esc(c)}</b><div class="src">Další zápas zatím není naplánovaný.</div></div></div>`).join('');
   // seznam
   const q=$('t-q').value.trim().toLowerCase(),rf=$('t-res').value;
@@ -360,9 +372,25 @@ function render(){
 $('t-q').addEventListener('input',()=>render());
 $('ctabs').addEventListener('click',e=>{const b=e.target.closest('button[data-comp]');if(!b)return;$('t-comp').value=b.dataset.comp;render()});
 
-fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
-  .then(d=>{state=fromJson(d);render()})
-  .catch(()=>{$('season-sub').textContent='Data se nepodařilo načíst. Zkus stránku obnovit.'});
+// ---- průběžné výsledky ----
+// GitHub během zápasu stahuje výsledky každých 15 minut do data.json; otevřená stránka si ho
+// v době utkání (15 min před začátkem až 2,5 h po něm, bez známého času 7–20 h) sama načte každých 5 minut.
+const todayIso=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+function inWindow(m){
+  if(m.live)return true;
+  if(m.date!==todayIso()||played(m))return false;
+  const now=new Date();
+  if(!/^\d{1,2}:\d{2}$/.test(m.time||''))return now.getHours()>=7&&now.getHours()<20;
+  const start=new Date(m.date+'T'+m.time.padStart(5,'0')+':00');
+  return now>=start-15*6e4&&now<=+start+150*6e4;
+}
+function load(){
+  return fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(d=>{state=fromJson(d);render()});
+}
+setInterval(()=>{if(!document.hidden&&state.matches.some(inWindow))load().catch(()=>{})},5*60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.matches.some(inWindow))load().catch(()=>{})});
+load().catch(()=>{$('season-sub').textContent='Data se nepodařilo načíst. Zkus stránku obnovit.'});
 }
 </script>
 </body>

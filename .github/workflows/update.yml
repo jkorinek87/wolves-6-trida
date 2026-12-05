@@ -2,8 +2,9 @@ name: Aktualizace a zveřejnění
 
 on:
   schedule:
-    # každou hodinu v 17. minutě (ne přesně v celou, kdy je GitHub nejvytíženější)
-    - cron: "17 * * * *"
+    # každých 15 minut; jednou za hodinu se stáhne všechno, jinak jen soutěž,
+    # jejíž zápas se právě hraje (rozhoduje "python3 update.py --check"); mimo zápasy se běh hned ukončí
+    - cron: "2-59/15 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -30,10 +31,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Stáhnout výsledky ze svazu
+      - name: Je potřeba stahovat? (hodinová aktualizace nebo právě zápas)
+        id: check
+        run: python3 update.py --check
+
+      - name: Stáhnout výsledky ze svazu a CCM ligy
         id: update
+        if: steps.check.outputs.run == 'true' || github.event_name != 'schedule'
         continue-on-error: true
-        run: python3 update.py
+        run: python3 update.py ${{ github.event_name == 'schedule' && format('--parts={0}', steps.check.outputs.parts) || '' }}
 
       - name: Uložit nová data do repozitáře
         if: steps.update.outcome == 'success' && github.event_name != 'push'
@@ -44,10 +50,13 @@ jobs:
           git diff --cached --quiet || (git commit -m "Aktualizace výsledků" && git push)
 
       - uses: actions/configure-pages@v5
+        if: steps.check.outputs.run == 'true' || github.event_name != 'schedule'
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.run == 'true' || github.event_name != 'schedule'
         with:
           path: .
 
       - id: deployment
+        if: steps.check.outputs.run == 'true' || github.event_name != 'schedule'
         uses: actions/deploy-pages@v4

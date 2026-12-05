@@ -1,7 +1,8 @@
 {
  "team": "HC Pilsen Wolves",
  "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
- "updated": "2026-12-05T21:28+00:00",
+ "updated": "2026-12-05T21:43+00:00",
+ "live_updated": "2026-12-05T21:43+00:00",
  "source": "https://ceskyhokej.cz/competition/games/25?gameListWidget-filter%5Bclub%5D=136",
  "games": [
   {
@@ -17,7 +18,8 @@
    "periods": "3:1, 5:1, 2:1",
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182707",
-   "live": false
+   "live": false,
+   "state": ""
   },
   {
    "id": "182712",
@@ -32,7 +34,8 @@
    "periods": "3:2, 1:2, 6:1",
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182712",
-   "live": false
+   "live": false,
+   "state": ""
   },
   {
    "id": "182718",
@@ -47,7 +50,8 @@
    "periods": "0:0, 3:1, 2:1",
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182718",
-   "live": false
+   "live": false,
+   "state": ""
   },
   {
    "id": "182719",
@@ -62,7 +66,8 @@
    "periods": "0:0, 1:1, 2:3",
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182719",
-   "live": false
+   "live": false,
+   "state": ""
   },
   {
    "id": "182723",
@@ -77,7 +82,8 @@
    "periods": "1:0, 3:2, 3:3",
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182723",
-   "live": false
+   "live": false,
+   "state": ""
   },
   {
    "id": "182726",
@@ -92,7 +98,8 @@
    "periods": "1:0, 3:3, 2:1",
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182726",
-   "live": false
+   "live": false,
+   "state": ""
   },
   {
    "id": "182728",
@@ -107,7 +114,8 @@
    "periods": "0:3, 1:0, 1:4",
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182728",
-   "live": false
+   "live": false,
+   "state": ""
   },
   {
    "id": "182733",
@@ -122,7 +130,8 @@
    "periods": "2:2, 1:3, 3:5",
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182733",
-   "live": false
+   "live": false,
+   "state": ""
   },
   {
    "id": "182739",
@@ -137,7 +146,8 @@
    "periods": "1:1, 2:1, 0:0",
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182739",
-   "live": false
+   "live": false,
+   "state": ""
   },
   {
    "id": "182740",
@@ -152,7 +162,8 @@
    "periods": "0:1, 0:2, 4:0",
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182740",
-   "live": false
+   "live": false,
+   "state": ""
   },
   {
    "id": "182744",
@@ -167,7 +178,8 @@
    "periods": "0:1, 2:1, 4:2",
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182744",
-   "live": false
+   "live": false,
+   "state": ""
   },
   {
    "id": "182747",
@@ -183,6 +195,7 @@
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182747",
    "live": false,
+   "state": "",
    "goals": [
     {
      "time": "01:59",
@@ -385,6 +398,7 @@
     "place": "Pilsen Wolves",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754833",
     "live": false,
+    "state": "",
     "goals": [
      {
       "time": "2:17",
@@ -466,6 +480,7 @@
     "place": "Pilsen Wolves",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754835",
     "live": false,
+    "state": "",
     "goals": [
      {
       "time": "1. tř.",
@@ -529,6 +544,7 @@
     "place": "Hradec Kralove",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754846",
     "live": false,
+    "state": "",
     "goals": [
      {
       "time": "1. tř.",
@@ -610,6 +626,7 @@
     "place": "Hradec Kralove",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754847",
     "live": false,
+    "state": "",
     "goals": [
      {
       "time": "2. tř.",
@@ -672,7 +689,8 @@
     "type": "",
     "place": "Pilsen Wolves",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754854",
-    "live": false
+    "live": false,
+    "state": ""
    },
    {
     "id": "ccm-754856",
@@ -688,7 +706,8 @@
     "type": "",
     "place": "Pilsen Wolves",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754856",
-    "live": false
+    "live": false,
+    "state": ""
    },
    {
     "id": "ccm-754857",
@@ -704,7 +723,8 @@
     "type": "",
     "place": "Mlada Boleslav",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754857",
-    "live": false
+    "live": false,
+    "state": ""
    },
    {
     "id": "ccm-754858",
@@ -720,7 +740,8 @@
     "type": "",
     "place": "Mlada Boleslav",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754858",
-    "live": false
+    "live": false,
+    "state": ""
    },
    {
     "id": "ccm-754866",
@@ -736,7 +757,8 @@
     "type": "",
     "place": "Hradec Kralove",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754866",
-    "live": false
+    "live": false,
+    "state": ""
    },
    {
     "id": "ccm-754867",
@@ -752,7 +774,8 @@
     "type": "",
     "place": "Hradec Kralove",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754867",
-    "live": false
+    "live": false,
+    "state": ""
    },
    {
     "id": "ccm-754870",
@@ -768,7 +791,8 @@
     "type": "",
     "place": "Chomutov",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754870",
-    "live": false
+    "live": false,
+    "state": ""
    },
    {
     "id": "ccm-754871",
@@ -784,9 +808,11 @@
     "type": "",
     "place": "Chomutov",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754871",
-    "live": false
+    "live": false,
+    "state": ""
    }
   ],
+  "team_id": 138842,
   "standings": {
    "name": "CCM liga U12 · skupina B 2026/2027",
    "rows": [
