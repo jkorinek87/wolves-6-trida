@@ -334,7 +334,10 @@ function render(){
     <p class="src">Stav k ${esc(fmt(t.updated))} · <a href="${esc(t.src)}" target="_blank" rel="noopener">${esc(t.srcName)}</a></p>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">'):'<p class="src">Tabulka zatím není.</p>';
   // příští: nejbližší zápas z každé soutěže (svaz a CCM liga), nejdřívější nahoře
   const nextComps=['Svaz',...new Set(state.matches.map(m=>compShort(m.comp)))].filter((c,i,a)=>a.indexOf(c)===i&&(!comp||c===comp));
-  const nextRows=nextComps.map(c=>({c,m:next.find(m=>compShort(m.comp)===c)})).sort((a,b)=>!a.m?1:!b.m?-1:-byDate(a.m,b.m));
+  // z každé soutěže všechny zápasy nejbližšího hracího dne (CCM hraje 2 zápasy v jeden den)
+  const nextRows=nextComps.flatMap(c=>{const f=next.find(m=>compShort(m.comp)===c);
+    return f?next.filter(m=>compShort(m.comp)===c&&m.date===f.date).map(m=>({c,m})):[{c,m:null}]})
+    .sort((a,b)=>!a.m?1:!b.m?-1:-byDate(a.m,b.m));
   $('upcoming').innerHTML=nextRows.map(({c,m})=>m?`<div><div class="when">${esc(dow(m.date))} ${esc(fmt(m.date).replace(/ \d{4}$/,''))}<br><span class="src">${esc(m.time||'')}</span></div>
     <div><b>${m.venue==='H'?'Wolves – '+esc(m.opp):esc(m.opp)+' – Wolves'}</b><div class="src">${m.venue==='H'?'doma':'venku'} · ${esc(compShort(m.comp))}${m.round?' · '+esc(m.round)+'. kolo':''}</div></div></div>`
     :`<div><div class="when">—</div><div><b>${esc(c)}</b><div class="src">Další zápas zatím není naplánovaný.</div></div></div>`).join('');
