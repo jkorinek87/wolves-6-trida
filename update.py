@@ -24,6 +24,16 @@ PAGE_URL = BASE + "/competition/games/{c}?gameListWidget-page={p}&gameListWidget
 STANDINGS_URL = BASE + "/competition/standings/{c}"
 OUT = Path(__file__).with_name("data.json")
 
+# ---- CCM Tournament League (data ze systému Kreezee Sports, který používá ccmleague.cz) ----
+# Na novou sezónu: CCM_SEASON_ID se změní samo (bere se sezóna podle dnešního data);
+# při změně kategorie stačí upravit CCM_HOST (2015 = U12, 2016 = U11, 2017 = U10).
+CCM = True                     # False = CCM liga se nestahuje
+CCM_HOST = "https://ccm-tournament-league-2015.kreezee-sports.com"
+CCM_SOLUTION = 23514           # číslo soutěže U12 v systému Kreezee
+CCM_TEAM_ID = 138842           # "Pilsen Wolves"
+CCM_NAME = "CCM liga"
+CCM_PAGE = "https://ccmleague.cz/kategorie-u12/"
+
 
 def get(url):
     req = urllib.request.Request(url, headers={
@@ -227,6 +237,108 @@ def scrape_goals(game):
     return goals
 
 
+def get_json(url):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (prehled-wolves-6-trida)",
+        "Accept": "application/json",
+    })
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def scrape_ccm():
+    """Zápasy Wolves a tabulka jejich skupiny v CCM Tournament League."""
+    api = f"{CCM_HOST}/api/v2/solutions/{CCM_SOLUTION}"
+    today = datetime.now().date().isoformat()
+    seasons = get_json(f"{api}/seasons")
+    season = next((s for s in seasons if s["StartingDate"][:10] <= today <= s["EndingDate"][:10]), None) \
+        or max(seasons, key=lambda s: s["StartingDate"])
+    sched = get_json(f"{api}/seasons/{season['Id']}/schedule")
+
+    def kind(x):                      # PeriodId: 1–3 třetiny, 5 nájezdy, jiné vyšší (4, 9) prodloužení
+        p = x.get("PeriodId") or 0
+        return "SN" if p == 5 else "P" if p > 3 else ""
+
+    def played(x):
+        return bool(x.get("Final")) and x.get("LocalResult") is not None
+
+    games, group = [], None
+    for x in sched:
+        if CCM_TEAM_ID not in (x["LocalTeamId"], x["VisitorTeamId"]):
+            continue
+        us_home = x["LocalTeamId"] == CCM_TEAM_ID
+        group = group or (x["LocalDivision"] if us_home else x["VisitorDivision"])
+        fin = played(x)
+        live = not fin and x.get("StatusId") not in (None, 1, 3)
+        games.append({
+            "id": f"ccm-{x['Id']}",
+            "round": None,
+            "competition": CCM_NAME,
+            "date": x["Date"][:10],
+            "time": (x.get("StartTime") or "")[:5],
+            "home": TEAM if us_home else x["LocalTeamName"],
+            "away": x["VisitorTeamName"] if us_home else TEAM,
+            "hs": x["LocalResult"] if fin else None,
+            "as": x["VisitorResult"] if fin else None,
+            "periods": "",
+            "type": kind(x) if fin else "",
+            "place": x.get("SportCenterName") or "",
+            "url": f"{CCM_HOST}/scores/game-{x['Id']}",
+            "live": live,
+        })
+    games.sort(key=lambda g: (g["date"], g["time"]))
+    # dva zápasy Wolves ve stejný den a stejný čas = liga čas ještě nezadala (výchozí 8:00) → čas nezobrazovat
+    seen_slots = {}
+    for g in games:
+        seen_slots[(g["date"], g["time"])] = seen_slots.get((g["date"], g["time"]), 0) + 1
+    for g in games:
+        if seen_slots[(g["date"], g["time"])] > 1:
+            g["time"] = ""
+
+    # tabulka skupiny spočítaná ze všech dohraných zápasů (body podle pravidel sezóny)
+    par = {p["Code"]: p["Value"] for p in season.get("Parameters", [])}
+    pts = lambda k, d: int(par.get(k) or d)
+    tab = {}
+    for x in sched:
+        if x["LocalDivision"] != group or x["VisitorDivision"] != group or not played(x):
+            continue
+        h, a, k = x["LocalResult"], x["VisitorResult"], kind(x)
+        for tid, name, gf, ga in ((x["LocalTeamId"], x["LocalTeamName"], h, a), (x["VisitorTeamId"], x["VisitorTeamName"], a, h)):
+            t = tab.setdefault(tid, {"team": TEAM if tid == CCM_TEAM_ID else name, "z": 0, "v": 0, "r": 0, "p": 0, "gf": 0, "ga": 0, "b": 0})
+            t["z"] += 1; t["gf"] += gf; t["ga"] += ga
+            pre = {"P": "OT", "SN": "SO"}.get(k, "REG")
+            if gf > ga:
+                t["v"] += 1; t["b"] += pts(pre + "POINTVICTORY", 2)
+            elif gf < ga:
+                t["p"] += 1; t["b"] += pts(pre + "POINTDEFEAT", 1 if k else 0)
+            else:
+                t["r"] += 1; t["b"] += pts("REGPOINTNULL", 1)
+    # oficiální čísla ligy (stejná, jaká ukazuje web ligy); když nejsou, zůstane výpočet výše
+    # statTypeId: 1 vstřelené, 2 obdržené, 5 zápasy, 6 výhry, 15 body
+    try:
+        st = get_json(f"https://api.kreezee.com/api/solution/{CCM_SOLUTION}/team/statistics"
+                      f"?seasonId={season['Id']}&pageSize=1000&page=1")["results"]
+        official = {}
+        for t in st:
+            if t.get("division") != group:
+                continue
+            s = {x["statTypeId"]: int(x["value"] or 0) for x in t["stats"]}
+            if not s.get(5):
+                continue
+            official[t["id"]] = {"team": TEAM if t["id"] == CCM_TEAM_ID else t["name"], "z": s[5], "v": s[6], "r": 0,
+                                 "p": s[5] - s[6], "gf": s[1], "ga": s[2], "b": s[15]}
+        if official:
+            tab = official
+    except Exception as e:
+        print(f"  ! oficiální tabulka CCM nedostupná ({e}), počítám ji z výsledků", file=sys.stderr)
+    order = sorted(tab.values(), key=lambda t: (-t["b"], -(t["gf"] - t["ga"]), -t["gf"], t["team"]))
+    rows = [{"pos": i + 1, "team": t["team"], "z": str(t["z"]), "v": str(t["v"]), "r": str(t["r"]), "p": str(t["p"]),
+             "score": f"{t['gf']}:{t['ga']}", "b": str(t["b"])} for i, t in enumerate(order)]
+    name = f"{CCM_NAME} U12 · {(group or '').replace('2015 - Group', 'skupina')} {season['Name'].replace('-', '/')}".strip()
+    return {"competition": CCM_NAME, "games": games,
+            "standings": {"name": name, "rows": rows, "url": CCM_PAGE} if rows else None}
+
+
 def main():
     print("Stahuji zápasy…")
     games = scrape_games()
@@ -249,6 +361,19 @@ def main():
             print(f"  {len(last['goals'])} branek")
         except Exception as e:
             print(f"  ! branky se nepodařilo stáhnout: {e}", file=sys.stderr)
+    ccm = None
+    if CCM:
+        print("Stahuji CCM ligu…")
+        try:
+            ccm = scrape_ccm()
+            done = sum(g["hs"] is not None for g in ccm["games"])
+            print(f"  {len(ccm['games'])} zápasů ({done} odehraných), tabulka: {len((ccm['standings'] or {}).get('rows', []))} týmů")
+        except Exception as e:
+            print(f"  ! CCM ligu se nepodařilo stáhnout ({e}), ponechávám stará data", file=sys.stderr)
+            try:
+                ccm = json.loads(OUT.read_text("utf-8")).get("ccm")
+            except Exception:
+                ccm = None
     comp = next((g["competition"] for g in games if g["competition"]), "")
     data = {
         "team": TEAM,
@@ -257,6 +382,7 @@ def main():
         "source": GAMES_URL.format(c=COMPETITION_ID, club=CLUB_ID),
         "games": games,
         "standings": standings,
+        "ccm": ccm,
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
     print(f"Hotovo: {len(games)} zápasů ({len(played)} odehraných), uloženo do {OUT.name}.")

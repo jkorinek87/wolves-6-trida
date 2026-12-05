@@ -224,7 +224,7 @@ tr.us td{background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:70
   </div>
   <div class="list" id="list"></div>
 </div></section>
-<footer style="padding:24px 16px 40px;text-align:center;font-size:13px;color:var(--mut)"><div class="xfoot">🎄 Veselé Vánoce a šťastný nový rok 2027! 🎄</div>Neoficiální přehled · data se automaticky stahují ze stránek Českého hokeje (ceskyhokej.cz)</footer>
+<footer style="padding:24px 16px 40px;text-align:center;font-size:13px;color:var(--mut)"><div class="xfoot">🎄 Veselé Vánoce a šťastný nový rok 2027! 🎄</div>Neoficiální přehled · data se automaticky stahují ze stránek Českého hokeje (ceskyhokej.cz) a CCM ligy (ccmleague.cz)</footer>
 </div>
 <script id="main">
 {
@@ -233,12 +233,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let state={matches:[],tables:[]};
 // Převod dat ze souboru data.json (vytváří ho update.py) do podoby, se kterou stránka pracuje.
 function fromJson(d){
-  const T=d.team||'HC Pilsen Wolves',comp=d.competition?'Svaz – '+d.competition:'Svaz';
-  const matches=(d.games||[]).map(g=>{const home=g.home===T,pl=g.hs!==null&&g.hs!==undefined;return {id:g.id,date:g.date,time:g.live?'hraje se':(g.time||''),venue:home?'H':'A',opp:home?g.away:g.home,
+  const T=d.team||'HC Pilsen Wolves',upd=(d.updated||'').slice(0,10);
+  const conv=(games,comp)=>(games||[]).map(g=>{const home=g.home===T,pl=g.hs!==null&&g.hs!==undefined;return {id:g.id,date:g.date,time:g.live?'hraje se':(g.time||''),venue:home?'H':'A',opp:home?g.away:g.home,
     us:pl?(home?g.hs:g.as):null,them:pl?(home?g.as:g.hs):null,type:g.type||'',comp,round:g.round,
-    per:g.periods||'',note:'',src:g.url||'',goals:Array.isArray(g.goals)?g.goals.map(x=>({t:x.time,side:x.us?'us':'them',by:x.scorer,ast:x.assists,sit:x.situation})):undefined}});
-  const st=d.standings,tables=st&&Array.isArray(st.rows)?[{name:st.name||d.competition||'',src:st.url||'',updated:(d.updated||'').slice(0,10),rows:st.rows.map(r=>[r.team,r.z,r.v,r.r,r.p,r.score,r.b])}]:[];
-  return {matches,tables,updated:(d.updated||'').slice(0,10)};
+    per:g.periods||'',note:g.place?'místo: '+g.place:'',src:g.url||'',goals:Array.isArray(g.goals)?g.goals.map(x=>({t:x.time,side:x.us?'us':'them',by:x.scorer,ast:x.assists,sit:x.situation})):undefined}});
+  const tbl=(st,comp,srcName,fallback)=>st&&Array.isArray(st.rows)?[{comp,srcName,name:st.name||fallback||'',src:st.url||'',updated:upd,rows:st.rows.map(r=>[r.team,r.z,r.v,r.r,r.p,r.score,r.b])}]:[];
+  const svaz=d.competition?'Svaz – '+d.competition:'Svaz',c=d.ccm||{},ccm=c.competition||'CCM liga';
+  const matches=[...conv(d.games,svaz),...conv(c.games,ccm)];
+  const tables=[...tbl(d.standings,'Svaz','ceskyhokej.cz',d.competition),...tbl(c.standings,ccm,'ccmleague.cz',ccm)];
+  return {matches,tables,updated:upd};
 }
 
 const played=m=>m.us!==null&&m.us!==undefined&&m.us!=='';
@@ -289,7 +292,7 @@ function render(){
 }
   const next=scoped.filter(m=>!played(m)).sort((a,b)=>-byDate(a,b));
   $('season-sub').textContent=(season==='*'?'Všechny sezóny':'Sezóna '+season)+(comp?' · '+comp:'');
-  $('upd').textContent=state.updated?'Svazová data stažena '+fmt(state.updated)+' z ceskyhokej.cz':'';
+  $('upd').textContent=state.updated?'Data stažena '+fmt(state.updated)+' z ceskyhokej.cz a ccmleague.cz':'';
   const last=done[0];
   if(last){
     const home=last.venue==='H',L=home?'Wolves':last.opp,R=home?last.opp:'Wolves',a=home?last.us:last.them,b=home?last.them:last.us;
@@ -303,10 +306,11 @@ function render(){
   const f=done.slice(0,10).reverse();
   $('form').innerHTML=f.length?f.map(m=>{const r=res(m);return `<span class="dot ${r}" title="${esc(fmt(m.date)+' '+m.opp+' '+m.us+':'+m.them)}">${r==='W'?'V':r==='L'?'P':'R'}</span>`}).join(''):'<span class="lbl">—</span>';
   // tabulka
-  const t=state.tables[0];
-  $('table').innerHTML=t?`<div class="src" style="margin-bottom:6px">${esc(t.name)}</div><div class="scroll"><table><thead><tr><th>#</th><th>Tým</th><th>Z</th><th>V</th><th>R</th><th>P</th><th>Skóre</th><th>B</th></tr></thead><tbody>${
+  // tabulky: všechny, nebo jen té soutěže, která je vybraná ve filtru
+  const ts=state.tables.filter(t=>!comp||t.comp===comp);
+  $('table').innerHTML=ts.length?ts.map(t=>`<div class="src" style="margin-bottom:6px">${esc(t.name)}</div><div class="scroll"><table><thead><tr><th>#</th><th>Tým</th><th>Z</th><th>V</th><th>R</th><th>P</th><th>Skóre</th><th>B</th></tr></thead><tbody>${
     t.rows.map((r,i)=>`<tr class="${/Wolves/.test(r[0])?'us':''}"><td>${i+1}.</td>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <p class="src">Stav k ${esc(fmt(t.updated))} · <a href="${esc(t.src)}" target="_blank" rel="noopener">ceskyhokej.cz</a></p>`:'<p class="src">Tabulka zatím není.</p>';
+    <p class="src">Stav k ${esc(fmt(t.updated))} · <a href="${esc(t.src)}" target="_blank" rel="noopener">${esc(t.srcName)}</a></p>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">'):'<p class="src">Tabulka zatím není.</p>';
   // příští
   $('upcoming').innerHTML=next.length?next.slice(0,5).map(m=>`<div><div class="when">${esc(dow(m.date))} ${esc(fmt(m.date).replace(/ \d{4}$/,''))}<br><span class="src">${esc(m.time||'')}</span></div>
     <div><b>${m.venue==='H'?'Wolves – '+esc(m.opp):esc(m.opp)+' – Wolves'}</b><div class="src">${m.venue==='H'?'doma':'venku'} · ${esc(compShort(m.comp))}${m.round?' · '+esc(m.round)+'. kolo':''}</div></div></div>`).join('')
@@ -323,6 +327,10 @@ function render(){
   </div>`}).join(''):`<div class="empty">Žádný zápas neodpovídá filtru.</div>`;
   const uniq=k=>[...new Set(state.matches.map(m=>m[k]).filter(Boolean))].sort();
 }
+
+// filtry: při změně výběru nebo psaní do hledání se přehled překreslí
+['t-season','t-comp','t-res'].forEach(id=>$(id).addEventListener('change',()=>render()));
+$('t-q').addEventListener('input',()=>render());
 
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
   .then(d=>{state=fromJson(d);render()})
