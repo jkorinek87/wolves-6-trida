@@ -1,7 +1,7 @@
 {
  "team": "HC Pilsen Wolves",
  "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
- "updated": "2026-12-05T15:58+00:00",
+ "updated": "2026-12-05T16:56+00:00",
  "source": "https://ceskyhokej.cz/competition/games/25?gameListWidget-filter%5Bclub%5D=136",
  "games": [
   {
@@ -261,12 +261,12 @@
    {
     "pos": 1,
     "team": "HC ŠKODA PLZEŇ",
-    "z": "11",
-    "v": "9",
+    "z": "12",
+    "v": "10",
     "r": "0",
     "p": "2",
-    "score": "100:44",
-    "b": "18"
+    "score": "115:48",
+    "b": "20"
    },
    {
     "pos": 2,
@@ -321,11 +321,11 @@
    {
     "pos": 7,
     "team": "HC Klatovy",
-    "z": "11",
+    "z": "12",
     "v": "2",
     "r": "1",
-    "p": "8",
-    "score": "50:93",
+    "p": "9",
+    "score": "54:108",
     "b": "5"
    }
   ],
