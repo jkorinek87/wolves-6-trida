@@ -246,6 +246,53 @@ def get_json(url):
         return json.loads(r.read().decode("utf-8"))
 
 
+CCM_PERIOD_MIN = 15            # délka třetiny v CCM lize (minuty)
+
+
+def scrape_ccm_goals(gid):
+    """Branky zápasu CCM ze stránky zápasu (data jsou v ní vložená jako JSON).
+    Bere se jen čas, třetina, tým, jméno a číslo střelce a jména asistentů – nic jiného o hráčích."""
+    html = get(f"{CCM_HOST}/scores/game-{gid}")
+    k = html.find('"eventList":[')
+    if k < 0:
+        return []
+    events, _ = json.JSONDecoder().raw_decode(html, k + len('"eventList":'))
+    # jména a čísla hráčů ze soupisek (jen id → jméno, číslo)
+    names = {}
+    for m in re.finditer(r'"id":(\d+),"leagueId":\d+,"typeStarId":\d+,"number":"([^"]*)"[^{}]*?'
+                         r'"firstName":"([^"]*)","lastName":"([^"]*)"', html):
+        names[int(m.group(1))] = (f"{m.group(3)} {m.group(4)}".strip(), m.group(2))
+    goals = []
+    for e in events:
+        if e.get("eventTypeId") != 1:                 # 1 = gól
+            continue
+        p = e.get("periodId") or 0
+        hh, mm, ss = (int(x) for x in (e.get("time") or "0:0:0").split(":"))
+        sec = hh * 3600 + mm * 60 + ss
+        if p == 5:
+            label = "nájezdy"
+        elif sec:                                     # čas od začátku třetiny → minuta zápasu
+            tot = (p - 1) * CCM_PERIOD_MIN * 60 + sec
+            label = f"{tot // 60}:{tot % 60:02d}"
+        else:
+            label = "prodl." if p == 4 else f"{p}. tř."
+        who = lambda st: names.get(st["playerId"], ("", ""))
+        scorer = next((s for s in e.get("statList", []) if s.get("statTypeId") == 6), None)
+        assists = [who(s)[0] for s in e.get("statList", []) if s.get("statTypeId") == 7]
+        name, num = who(scorer) if scorer else ("", "")
+        goals.append({
+            "time": label,
+            "order": p * 10000 + sec * 10 + len(goals) / 1000,   # pořadí: třetina, čas, pořadí v zápise
+            "us": e.get("teamId") == CCM_TEAM_ID,
+            "score": "",
+            "scorer": (f"#{num} " if num else "") + (name.title() if name.isupper() else name),
+            "assists": ", ".join(a for a in assists if a),
+            "situation": "",
+        })
+    goals.sort(key=lambda g: g["order"])
+    return goals
+
+
 def scrape_ccm():
     """Zápasy Wolves a tabulka jejich skupiny v CCM Tournament League."""
     api = f"{CCM_HOST}/api/v2/solutions/{CCM_SOLUTION}"
@@ -294,6 +341,28 @@ def scrape_ccm():
     for g in games:
         if seen_slots[(g["date"], g["time"])] > 1:
             g["time"] = ""
+
+    # branky: stáhnou se jen u nových zápasů a zápasů z posledních 3 dnů, jinak se převezmou z minula
+    if SHOW_SCORERS:
+        try:
+            old = {g["id"]: g.get("goals") for g in (json.loads(OUT.read_text("utf-8")).get("ccm") or {}).get("games", [])}
+        except Exception:
+            old = {}
+        recent = (datetime.now().date().toordinal() - 3)
+        for g in games:
+            if g["hs"] is None:
+                continue
+            cached = old.get(g["id"])
+            fresh = datetime.fromisoformat(g["date"]).date().toordinal() >= recent
+            if cached is not None and not fresh:
+                g["goals"] = cached
+                continue
+            try:
+                g["goals"] = scrape_ccm_goals(g["id"].removeprefix("ccm-"))
+            except Exception as e:
+                print(f"  ! branky zápasu {g['id']} se nepodařilo stáhnout: {e}", file=sys.stderr)
+                if cached is not None:
+                    g["goals"] = cached
 
     # tabulka skupiny spočítaná ze všech dohraných zápasů (body podle pravidel sezóny)
     par = {p["Code"]: p["Value"] for p in season.get("Parameters", [])}

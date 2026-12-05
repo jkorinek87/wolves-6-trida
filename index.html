@@ -127,6 +127,14 @@ button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radi
 .m .num{font-size:34px;white-space:nowrap}
 .m .act{display:flex;gap:6px}
 .m .act button{min-height:40px;padding:6px 10px;font-size:14px}
+/* rozbalovací branky v seznamu zápasů (světlé i tmavé kartě) */
+.mg{grid-column:2/-1;margin-top:-4px}
+.mg summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mut);min-height:32px;display:flex;align-items:center;gap:6px;list-style:none}
+.mg summary::-webkit-details-marker{display:none}
+.mg summary::before{content:"▸";transition:transform .15s}.mg[open] summary::before{transform:rotate(90deg)}
+.mg .glbl{border-top-color:var(--line);color:var(--mut)}
+.mg .goals{max-height:none;-webkit-mask-image:none;mask-image:none}
+.mg .goals li{color:var(--mut)}.mg .goals .gs,.mg .goals .us b{color:var(--ink)}.mg .goals b{color:var(--ink);font-weight:500}.mg .goals .us .gs{color:var(--win)}
 .empty{padding:28px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:14px}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--board);color:#fff;padding:10px 14px;border-radius:12px;display:none;gap:12px;align-items:center;box-shadow:0 6px 24px #0005;z-index:9}
@@ -142,7 +150,7 @@ tr.us td{background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:70
 .glbl{margin-top:14px;padding-top:10px;border-top:1px solid #1f364a;font-size:13px;color:#9fb6c8}
 .goals{list-style:none;margin:8px 0 0;padding:4px 8px 4px 0;display:grid;gap:8px;font-size:14px;max-height:220px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a5470 transparent;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
 .goals:focus-visible{outline:2px solid var(--lit);outline-offset:2px}
-.goals li{display:grid;grid-template-columns:3.4em 3.6em minmax(0,1fr);gap:8px;align-items:baseline;color:#9fb6c8}
+.goals li{display:grid;grid-template-columns:4.4em 3.4em minmax(0,1fr);gap:8px;align-items:baseline;color:#9fb6c8}
 .goals .gt{font-variant-numeric:tabular-nums}.goals .gs{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:17px;color:#e6eef5;white-space:nowrap}
 .goals .us .gs{color:var(--lit)}.goals .us b{color:#fff}.goals b{font-weight:600;color:#c9d7e2}.goals small{display:block;font-size:12px}
 .succ{display:grid;grid-template-columns:minmax(0,420px);gap:16px}
@@ -236,7 +244,7 @@ function fromJson(d){
   const T=d.team||'HC Pilsen Wolves',upd=(d.updated||'').slice(0,10);
   const conv=(games,comp)=>(games||[]).map(g=>{const home=g.home===T,pl=g.hs!==null&&g.hs!==undefined;return {id:g.id,date:g.date,time:g.live?'hraje se':(g.time||''),venue:home?'H':'A',opp:home?g.away:g.home,
     us:pl?(home?g.hs:g.as):null,them:pl?(home?g.as:g.hs):null,type:g.type||'',comp,round:g.round,
-    per:g.periods||'',note:g.place?'místo: '+g.place:'',src:g.url||'',goals:Array.isArray(g.goals)?g.goals.map(x=>({t:x.time,side:x.us?'us':'them',by:x.scorer,ast:x.assists,sit:x.situation})):undefined}});
+    per:g.periods||'',note:g.place?'místo: '+g.place:'',src:g.url||'',goals:Array.isArray(g.goals)?g.goals.map(x=>({t:x.time,side:x.us?'us':'them',by:x.scorer,ast:x.assists,sit:x.situation,o:x.order})):undefined}});
   const tbl=(st,comp,srcName,fallback)=>st&&Array.isArray(st.rows)?[{comp,srcName,name:st.name||fallback||'',src:st.url||'',updated:upd,rows:st.rows.map(r=>[r.team,r.z,r.v,r.r,r.p,r.score,r.b])}]:[];
   const svaz=d.competition?'Svaz – '+d.competition:'Svaz',c=d.ccm||{},ccm=c.competition||'CCM liga';
   const matches=[...conv(d.games,svaz),...conv(c.games,ccm)];
@@ -270,7 +278,8 @@ function goalList(m){
   if(!Array.isArray(m.goals)||!m.goals.length)return '';
   const sec=t=>{const [a,b]=String(t).split(':').map(Number);return (a||0)*60+(b||0)};
   let h=0,a=0;const home=m.venue==='H';
-  const rows=[...m.goals].sort((x,y)=>sec(x.t)-sec(y.t)).map(g=>{const usG=g.side==='us';if(usG===home)h++;else a++;return {...g,usG,sc:h+':'+a}}).reverse();
+  const key=g=>g.o??sec(g.t);   // CCM: pořadí podle třetiny (minuty liga často nezapisuje)
+  const rows=[...m.goals].sort((x,y)=>key(x)-key(y)).map(g=>{const usG=g.side==='us';if(usG===home)h++;else a++;return {...g,usG,sc:h+':'+a}}).reverse();
   return `<div class="glbl">Branky (nejnovější nahoře) · ${rows.length}</div><ol class="goals" tabindex="0" aria-label="Branky, nejnovější nahoře">`+rows.map(g=>{
     const sit=g.sit==='5/4'?' · přesilovka':g.sit==='4/5'?' · oslabení':'';
     return `<li class="${g.usG?'us':''}"><span class="gt">${esc(g.t)}</span><span class="gs">${g.sc}</span><span><b>${esc(g.by)}</b>${g.usG?'':' ('+esc(m.opp)+')'}<small>${g.ast?'asistence: '+esc(g.ast):'bez asistence'}${sit}</small></span></li>`}).join('')+'</ol>';
@@ -326,6 +335,7 @@ function render(){
       <div class="info">${esc(dow(m.date))} ${esc(fmt(m.date))} · ${m.venue==='H'?'doma':'venku'}${m.round?' · '+esc(m.round)+'. kolo':''}${m.per?' · třetiny '+esc(m.per):''}${m.note?' · '+esc(m.note):''}</div></div>
     <div style="text-align:right"><div class="num" style="color:var(--${r==='W'?'win':r==='L'?'lose':'draw'})">${esc(m.us)}:${esc(m.them)}</div><div class="info">${resWord[r]}${m.type?' '+typeTxt(m.type):''}</div></div>
     <div class="act">${/^https:\/\//.test(m.src||'')?`<a class="src" href="${esc(m.src)}" target="_blank" rel="noopener" style="align-self:center;padding:0 6px">detail</a>`:''}</div>
+    ${Array.isArray(m.goals)&&m.goals.length?`<details class="mg"><summary>Branky a střelci (${m.goals.length})</summary>${goalList(m)}</details>`:''}
   </div>`}).join(''):`<div class="empty">Žádný zápas neodpovídá filtru.</div>`;
   const uniq=k=>[...new Set(state.matches.map(m=>m[k]).filter(Boolean))].sort();
 }

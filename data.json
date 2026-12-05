@@ -1,7 +1,7 @@
 {
  "team": "HC Pilsen Wolves",
  "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
- "updated": "2026-12-05T21:12+00:00",
+ "updated": "2026-12-05T21:25+00:00",
  "source": "https://ceskyhokej.cz/competition/games/25?gameListWidget-filter%5Bclub%5D=136",
  "games": [
   {
@@ -384,7 +384,72 @@
     "type": "SN",
     "place": "Pilsen Wolves",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754833",
-    "live": false
+    "live": false,
+    "goals": [
+     {
+      "time": "2:17",
+      "order": 11370.003,
+      "us": false,
+      "score": "",
+      "scorer": "#23 Pavel Dudacek",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "9:35",
+      "order": 15750.004,
+      "us": false,
+      "score": "",
+      "scorer": "#23 Pavel Dudacek",
+      "assists": "Jakub Slama",
+      "situation": ""
+     },
+     {
+      "time": "16:21",
+      "order": 20810.005,
+      "us": false,
+      "score": "",
+      "scorer": "#10 Matej Werner",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "18:23",
+      "order": 22030.0,
+      "us": true,
+      "score": "",
+      "scorer": "#18 Matyas Benes",
+      "assists": "Martin Tintschl",
+      "situation": ""
+     },
+     {
+      "time": "33:50",
+      "order": 32300.001,
+      "us": true,
+      "score": "",
+      "scorer": "#93 Krystof Jan",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "35:40",
+      "order": 33400.002,
+      "us": true,
+      "score": "",
+      "scorer": "#43 Tomas Nemec",
+      "assists": "Samuel Mykjanec",
+      "situation": ""
+     },
+     {
+      "time": "nájezdy",
+      "order": 50600.006,
+      "us": false,
+      "score": "",
+      "scorer": "#23 Pavel Dudacek",
+      "assists": "",
+      "situation": ""
+     }
+    ]
    },
    {
     "id": "ccm-754835",
@@ -400,7 +465,54 @@
     "type": "",
     "place": "Pilsen Wolves",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754835",
-    "live": false
+    "live": false,
+    "goals": [
+     {
+      "time": "1. tř.",
+      "order": 10000.0,
+      "us": false,
+      "score": "",
+      "scorer": "#10 Lukas Kaspar",
+      "assists": "Patrik Maly",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.001,
+      "us": false,
+      "score": "",
+      "scorer": "#12 Mikulas Hladik",
+      "assists": "David Pitliak",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.002,
+      "us": false,
+      "score": "",
+      "scorer": "#12 Mikulas Hladik",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "2. tř.",
+      "order": 20000.003,
+      "us": false,
+      "score": "",
+      "scorer": "#19 Oliver Netolicky",
+      "assists": "Mikulas Hladik",
+      "situation": ""
+     },
+     {
+      "time": "3. tř.",
+      "order": 30000.004,
+      "us": false,
+      "score": "",
+      "scorer": "#19 Oliver Netolicky",
+      "assists": "",
+      "situation": ""
+     }
+    ]
    },
    {
     "id": "ccm-754846",
@@ -416,7 +528,72 @@
     "type": "",
     "place": "Hradec Kralove",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754846",
-    "live": false
+    "live": false,
+    "goals": [
+     {
+      "time": "1. tř.",
+      "order": 10000.004,
+      "us": true,
+      "score": "",
+      "scorer": "#9 Matyas Prais",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "2. tř.",
+      "order": 20000.0,
+      "us": false,
+      "score": "",
+      "scorer": "#21 Oliver Karasulas",
+      "assists": "Lukas Kaspar, Mikulas Hladik",
+      "situation": ""
+     },
+     {
+      "time": "2. tř.",
+      "order": 20000.005,
+      "us": true,
+      "score": "",
+      "scorer": "#9 Matyas Prais",
+      "assists": "Adam Miroslav Karlicek",
+      "situation": ""
+     },
+     {
+      "time": "3. tř.",
+      "order": 30000.001,
+      "us": false,
+      "score": "",
+      "scorer": "#12 Mikulas Hladik",
+      "assists": "Lukas Kaspar",
+      "situation": ""
+     },
+     {
+      "time": "3. tř.",
+      "order": 30000.002,
+      "us": false,
+      "score": "",
+      "scorer": "#21 Oliver Karasulas",
+      "assists": "Lukas Kaspar",
+      "situation": ""
+     },
+     {
+      "time": "3. tř.",
+      "order": 30000.003,
+      "us": false,
+      "score": "",
+      "scorer": "#15 Patrik Maly",
+      "assists": "David Pitliak, Jan Petrak",
+      "situation": ""
+     },
+     {
+      "time": "3. tř.",
+      "order": 30000.006,
+      "us": true,
+      "score": "",
+      "scorer": "#18 Matyas Benes",
+      "assists": "Matyas Prais, Tomas Masek",
+      "situation": ""
+     }
+    ]
    },
    {
     "id": "ccm-754847",
@@ -432,7 +609,54 @@
     "type": "",
     "place": "Hradec Kralove",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754847",
-    "live": false
+    "live": false,
+    "goals": [
+     {
+      "time": "2. tř.",
+      "order": 20000.0,
+      "us": true,
+      "score": "",
+      "scorer": "#88 Tomas Masek",
+      "assists": "Miloslav Zika",
+      "situation": ""
+     },
+     {
+      "time": "2. tř.",
+      "order": 20000.004,
+      "us": false,
+      "score": "",
+      "scorer": "#10 Jakub Pesak",
+      "assists": "Sebastian Hruza, Petr Chmel",
+      "situation": ""
+     },
+     {
+      "time": "3. tř.",
+      "order": 30000.001,
+      "us": true,
+      "score": "",
+      "scorer": "#18 Matyas Benes",
+      "assists": "Tomas Masek",
+      "situation": ""
+     },
+     {
+      "time": "3. tř.",
+      "order": 30000.002,
+      "us": true,
+      "score": "",
+      "scorer": "#6 Tobias Plachy",
+      "assists": "Tomas Nemec",
+      "situation": ""
+     },
+     {
+      "time": "3. tř.",
+      "order": 30000.003,
+      "us": true,
+      "score": "",
+      "scorer": "#77 Adam Miroslav Karlicek",
+      "assists": "Matyas Benes",
+      "situation": ""
+     }
+    ]
    },
    {
     "id": "ccm-754854",
