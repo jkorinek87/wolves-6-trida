@@ -1,7 +1,7 @@
 {
  "team": "HC Pilsen Wolves",
  "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
- "updated": "2026-12-05T19:07+00:00",
+ "updated": "2026-12-05T20:05+00:00",
  "source": "https://ceskyhokej.cz/competition/games/25?gameListWidget-filter%5Bclub%5D=136",
  "games": [
   {
@@ -156,87 +156,125 @@
    "as": 4,
    "periods": "0:1, 2:1, 4:2",
    "type": "",
-   "url": "https://ceskyhokej.cz/game/detail/182744",
+   "url": "https://ceskyhokej.cz/game/detail/182744"
+  },
+  {
+   "id": "182747",
+   "round": null,
+   "competition": "",
+   "date": "2026-12-05",
+   "time": "17:50",
+   "home": "HC Pilsen Wolves",
+   "away": "HC Příbram",
+   "hs": 8,
+   "as": 5,
+   "periods": "4:0, 3:2, 1:3",
+   "type": "",
+   "url": "https://ceskyhokej.cz/game/detail/182747",
    "goals": [
     {
-     "time": "08:06",
+     "time": "01:59",
      "us": true,
-     "score": "0:1",
-     "scorer": "Jonas Pečatauskas",
-     "assists": "Adam Miroslav Karlíček, Samuel Mykjanec",
+     "score": "1:0",
+     "scorer": "Miloslav Zíka",
+     "assists": "Samuel Mykjanec",
      "situation": "5/5"
     },
     {
-     "time": "27:24",
+     "time": "09:42",
      "us": true,
-     "score": "0:2",
-     "scorer": "Samuel Mykjanec",
+     "score": "2:0",
+     "scorer": "Adam Miroslav Karlíček",
      "assists": "",
      "situation": "5/5"
     },
     {
-     "time": "28:21",
-     "us": false,
-     "score": "1:2",
-     "scorer": "Zdeněk Borský",
-     "assists": "Daniel Jungbauer, Lukáš Hofhanzl",
-     "situation": "5/5"
-    },
-    {
-     "time": "35:59",
-     "us": false,
-     "score": "2:2",
-     "scorer": "Karel Mošovský",
-     "assists": "Jonáš Humeník, Daniel Jungbauer",
-     "situation": "5/5"
-    },
-    {
-     "time": "41:46",
-     "us": false,
-     "score": "3:2",
-     "scorer": "Daniel Jungbauer",
-     "assists": "Zdeněk Borský",
-     "situation": "5/5"
-    },
-    {
-     "time": "43:49",
-     "us": false,
-     "score": "4:2",
-     "scorer": "Anna Marie Arnicanová",
-     "assists": "Lukáš Hofhanzl",
-     "situation": "5/5"
-    },
-    {
-     "time": "47:12",
+     "time": "12:10",
      "us": true,
-     "score": "4:3",
-     "scorer": "Phutiphat Vivatsurakit",
+     "score": "3:0",
+     "scorer": "Jonas Pečatauskas",
      "assists": "Jan Hájek",
      "situation": "5/5"
     },
     {
-     "time": "52:14",
-     "us": false,
-     "score": "5:3",
-     "scorer": "Daniel Jungbauer",
-     "assists": "Jonáš Humeník, Karel Mošovský",
-     "situation": "5/4"
-    },
-    {
-     "time": "53:12",
+     "time": "13:16",
      "us": true,
-     "score": "5:4",
-     "scorer": "Tomáš Purkrt",
-     "assists": "Matyáš Beneš",
+     "score": "4:0",
+     "scorer": "Jan Hájek",
+     "assists": "Jonas Pečatauskas",
+     "situation": "5/5"
+    },
+    {
+     "time": "22:56",
+     "us": true,
+     "score": "5:0",
+     "scorer": "Jan Hájek",
+     "assists": "Jonas Pečatauskas",
      "situation": "5/4"
     },
     {
-     "time": "57:16",
+     "time": "33:55",
      "us": false,
-     "score": "6:4",
-     "scorer": "Daniel Jungbauer",
-     "assists": "Šimon Kudrna, Jonáš Humeník",
-     "situation": "5/4"
+     "score": "5:1",
+     "scorer": "Tadeáš Macháček",
+     "assists": "Tomáš Mašek",
+     "situation": "5/5"
+    },
+    {
+     "time": "34:49",
+     "us": true,
+     "score": "6:1",
+     "scorer": "Matyáš Prais",
+     "assists": "Matyáš Beneš, Phutiphat Vivatsurakit",
+     "situation": "5/5"
+    },
+    {
+     "time": "37:04",
+     "us": true,
+     "score": "7:1",
+     "scorer": "Jonáš Binder",
+     "assists": "Adam Miroslav Karlíček",
+     "situation": "5/5"
+    },
+    {
+     "time": "37:22",
+     "us": false,
+     "score": "7:2",
+     "scorer": "Jan Peterka",
+     "assists": "Petr Pusch",
+     "situation": "5/5"
+    },
+    {
+     "time": "41:20",
+     "us": false,
+     "score": "7:3",
+     "scorer": "Oliver Tošovský",
+     "assists": "Jan Kossa",
+     "situation": "5/5"
+    },
+    {
+     "time": "45:23",
+     "us": false,
+     "score": "7:4",
+     "scorer": "Tobias Náprstek",
+     "assists": "Oliver Tošovský, Tadeáš Macháček",
+     "situation": "5/3"
+    },
+    {
+     "time": "52:25",
+     "us": true,
+     "score": "8:4",
+     "scorer": "Adam Miroslav Karlíček",
+     "assists": "Jan Hájek",
+     "situation": "5/5"
+    },
+    {
+     "time": "54:58",
+     "us": false,
+     "score": "8:5",
+     "scorer": "Oliver Tošovský",
+     "assists": "Tobias Náprstek",
+     "situation": "5/5"
     }
    ]
   }
@@ -277,21 +315,21 @@
    {
     "pos": 4,
     "team": "HC Pilsen Wolves",
-    "z": "11",
-    "v": "6",
+    "z": "12",
+    "v": "7",
     "r": "0",
     "p": "5",
-    "score": "58:53",
-    "b": "12"
+    "score": "66:58",
+    "b": "14"
    },
    {
     "pos": 5,
     "team": "HC Příbram",
-    "z": "11",
+    "z": "12",
     "v": "3",
     "r": "1",
-    "p": "7",
-    "score": "64:75",
+    "p": "8",
+    "score": "69:83",
     "b": "7"
    },
    {
