@@ -60,6 +60,14 @@ h2{font-size:28px;margin-bottom:12px}
   background-size:240px 200px,240px 200px,240px 200px,240px 200px,170px 150px,170px 150px}
 @media(prefers-reduced-motion:no-preference){.vanoce .top::before{animation:snih 14s linear infinite}
   @keyframes snih{to{background-position:30px 200px,30px 200px,30px 200px,30px 200px,-20px 150px,-20px 150px}}}
+/* přepínač soutěží v záhlaví */
+.ctabs{display:inline-flex;gap:4px;margin-top:14px;padding:4px;background:#07121c;border:2px solid #1f364a;border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.ctabs button{min-height:40px;padding:6px 18px;border:0;border-radius:999px;background:transparent;color:#c9d7e2;font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:18px;letter-spacing:.3px;white-space:nowrap}
+.ctabs button:hover{color:#fff;background:#13283a}
+.ctabs button[aria-selected=true]{background:var(--lit);color:#0e2233;box-shadow:0 0 14px #ffd84d55}
+.ctabs button:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
+@media(min-width:601px){.ctabs{margin-left:calc(clamp(96px,16vw,140px) + clamp(12px,2.5vw,22px))}}  /* pod nadpisem, zarovnané s textem */
+@media(max-width:600px){.ctabs{display:flex;width:100%;margin-top:16px}.ctabs button{flex:1;padding:6px 10px;font-size:17px}}
 .xmas{display:none;margin-top:8px;font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:18px;letter-spacing:.5px;color:var(--lit)}
 .vanoce .xmas{display:inline-block}
 /* -- vánoční motiv na celé stránce -- */
@@ -192,6 +200,7 @@ tr.us td{background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:70
   <span class="xmas">❄ Veselé Vánoce a hodně gólů v novém roce ❄</span>
   <p class="sub" id="season-sub">Výsledky sezóny</p><p class="src" id="upd" style="color:#93a9bb"></p>
   </div></div>
+  <div class="ctabs" id="ctabs" role="tablist" aria-label="Soutěž"></div>
   <div class="board">
     <div class="panel" aria-live="polite">
       <div class="lbl" id="last-lbl">Poslední zápas</div>
@@ -218,7 +227,7 @@ tr.us td{background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:70
   <h2>Zápasy</h2>
   <div class="tools">
     <label>Sezóna<select id="t-season"></select></label>
-    <label>Soutěž<select id="t-comp"></select></label>
+    <label hidden>Soutěž<select id="t-comp"></select></label>
     <label>Výsledek<select id="t-res"><option value="">Vše</option><option value="W">Výhry</option><option value="D">Remízy</option><option value="L">Prohry</option></select></label>
     <label style="flex:1">Hledat<input id="t-q" placeholder="soupeř, soutěž, poznámka"></label>
   </div>
@@ -264,6 +273,9 @@ function fillSelects(){
   const cs=$('t-comp'),cp=cs.value,comps=[...new Set(state.matches.map(m=>compShort(m.comp)))].sort();
   cs.innerHTML='<option value="">Všechny soutěže</option>'+comps.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
   cs.value=comps.includes(cp)?cp:'';
+  // přepínač v záhlaví: Vše · Svaz · CCM liga (svaz první)
+  const tabs=[['','Vše'],...comps.sort((a,b)=>(b==='Svaz')-(a==='Svaz')||a.localeCompare(b)).map(c=>[c,c])];
+  $('ctabs').innerHTML=tabs.map(([v,l])=>`<button type="button" role="tab" data-comp="${esc(v)}" aria-selected="${cs.value===v}">${esc(l)}</button>`).join('');
 }
 
 function goalList(m){
@@ -333,6 +345,7 @@ function render(){
 // filtry: při změně výběru nebo psaní do hledání se přehled překreslí
 ['t-season','t-comp','t-res'].forEach(id=>$(id).addEventListener('change',()=>render()));
 $('t-q').addEventListener('input',()=>render());
+$('ctabs').addEventListener('click',e=>{const b=e.target.closest('button[data-comp]');if(!b)return;$('t-comp').value=b.dataset.comp;render()});
 
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
   .then(d=>{state=fromJson(d);render()})
