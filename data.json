@@ -1,7 +1,7 @@
 {
  "team": "HC Pilsen Wolves",
  "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
- "updated": "2026-12-05T12:02+00:00",
+ "updated": "2026-12-05T13:18+00:00",
  "source": "https://ceskyhokej.cz/competition/games/25?gameListWidget-filter%5Bclub%5D=136",
  "games": [
   {
@@ -281,12 +281,12 @@
    {
     "pos": 3,
     "team": "HC Meteor Třemošná",
-    "z": "11",
-    "v": "5",
+    "z": "12",
+    "v": "6",
     "r": "3",
     "p": "3",
-    "score": "50:46",
-    "b": "13"
+    "score": "59:48",
+    "b": "15"
    },
    {
     "pos": 4,
@@ -311,11 +311,11 @@
    {
     "pos": 6,
     "team": "IHC Králové Písek",
-    "z": "11",
+    "z": "12",
     "v": "3",
     "r": "0",
-    "p": "8",
-    "score": "45:84",
+    "p": "9",
+    "score": "47:93",
     "b": "6"
    },
    {
