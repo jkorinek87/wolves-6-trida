@@ -1,8 +1,8 @@
 {
  "team": "HC Pilsen Wolves",
  "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
- "updated": "2026-12-06T23:15+00:00",
- "live_updated": "2026-12-06T23:15+00:00",
+ "updated": "2026-12-07T01:35+00:00",
+ "live_updated": "2026-12-07T01:35+00:00",
  "source": "https://ceskyhokej.cz/competition/games/25?gameListWidget-filter%5Bclub%5D=136",
  "games": [
   {
@@ -195,113 +195,7 @@
    "type": "",
    "url": "https://ceskyhokej.cz/game/detail/182747",
    "live": false,
-   "state": "",
-   "goals": [
-    {
-     "time": "01:59",
-     "us": true,
-     "score": "1:0",
-     "scorer": "Miloslav Zíka",
-     "assists": "Samuel Mykjanec",
-     "situation": "5/5"
-    },
-    {
-     "time": "09:42",
-     "us": true,
-     "score": "2:0",
-     "scorer": "Adam Miroslav Karlíček",
-     "assists": "",
-     "situation": "5/5"
-    },
-    {
-     "time": "12:10",
-     "us": true,
-     "score": "3:0",
-     "scorer": "Jonas Pečatauskas",
-     "assists": "Jan Hájek",
-     "situation": "5/5"
-    },
-    {
-     "time": "13:16",
-     "us": true,
-     "score": "4:0",
-     "scorer": "Jan Hájek",
-     "assists": "Jonas Pečatauskas",
-     "situation": "5/5"
-    },
-    {
-     "time": "22:56",
-     "us": true,
-     "score": "5:0",
-     "scorer": "Jan Hájek",
-     "assists": "Jonas Pečatauskas",
-     "situation": "5/4"
-    },
-    {
-     "time": "33:55",
-     "us": false,
-     "score": "5:1",
-     "scorer": "Tadeáš Macháček",
-     "assists": "Tomáš Mašek",
-     "situation": "5/5"
-    },
-    {
-     "time": "34:49",
-     "us": true,
-     "score": "6:1",
-     "scorer": "Matyáš Prais",
-     "assists": "Matyáš Beneš, Phutiphat Vivatsurakit",
-     "situation": "5/5"
-    },
-    {
-     "time": "37:04",
-     "us": true,
-     "score": "7:1",
-     "scorer": "Jonáš Binder",
-     "assists": "Adam Miroslav Karlíček",
-     "situation": "5/5"
-    },
-    {
-     "time": "37:22",
-     "us": false,
-     "score": "7:2",
-     "scorer": "Jan Peterka",
-     "assists": "Petr Pusch",
-     "situation": "5/5"
-    },
-    {
-     "time": "41:20",
-     "us": false,
-     "score": "7:3",
-     "scorer": "Oliver Tošovský",
-     "assists": "Jan Kossa",
-     "situation": "5/5"
-    },
-    {
-     "time": "45:23",
-     "us": false,
-     "score": "7:4",
-     "scorer": "Tobias Náprstek",
-     "assists": "Oliver Tošovský, Tadeáš Macháček",
-     "situation": "5/3"
-    },
-    {
-     "time": "52:25",
-     "us": true,
-     "score": "8:4",
-     "scorer": "Adam Miroslav Karlíček",
-     "assists": "Jan Hájek",
-     "situation": "5/5"
-    },
-    {
-     "time": "54:58",
-     "us": false,
-     "score": "8:5",
-     "scorer": "Oliver Tošovský",
-     "assists": "Tobias Náprstek",
-     "situation": "5/5"
-    }
-   ]
+   "state": ""
   }
  ],
  "standings": {
