@@ -28,7 +28,7 @@ COMPETITION_ID = 25            # Liga mladších žáků "A" 2026/27
 # části soutěže (skupiny), které se stahují; číslo části je v nabídce "Části soutěže" na ceskyhokej.cz
 SVAZ_PARTS = {
     "svaz":  {"part": 2142, "label": "Svaz"},          # Liga mladších žáků "A" sk. 2 2026/27 (základní část)
-    "svaz2": {"part": 2309, "label": "O umístění"},    # Liga mladších žáků "A" - O umístění sk. 2 2026/27
+    "svaz2": {"part": 2309, "label": "Svaz- o umístění"}, # Liga mladších žáků "A" - O umístění sk. 2 2026/27
 }
 ALL_PARTS = (*SVAZ_PARTS, "ccm")
 CLUB_ID = 136                  # HC Pilsen Wolves

@@ -67,7 +67,7 @@ h2{font-size:28px;margin-bottom:12px}
 .ctabs button[aria-selected=true]{background:var(--lit);color:#0e2233;box-shadow:0 0 14px #ffd84d55}
 .ctabs button:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
 @media(min-width:601px){.ctabs{margin-left:calc(clamp(96px,16vw,140px) + clamp(12px,2.5vw,22px))}}  /* pod nadpisem, zarovnané s textem */
-@media(max-width:600px){.ctabs{display:flex;width:100%;margin-top:16px}.ctabs button{flex:1;padding:6px 10px;font-size:17px}}
+@media(max-width:600px){.ctabs{display:flex;width:100%;margin-top:16px}.ctabs button{flex:1 1 auto;padding:6px 8px;font-size:16px}}
 .xmas{display:none;margin-top:8px;font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:18px;letter-spacing:.5px;color:var(--lit)}
 .vanoce .xmas{display:inline-block}
 /* -- vánoční motiv na celé stránce -- */
@@ -279,7 +279,10 @@ const dow=d=>DOW[new Date(d+'T12:00:00').getDay()];
 const typeTxt=t=>t==='P'?'po prodl.':t==='SN'?'po nájezdech':'';
 const byDate=(a,b)=>b.date.localeCompare(a.date)||String(b.time||'').localeCompare(String(a.time||''));
 const resWord={W:'Výhra',L:'Prohra',D:'Remíza'};
-const compShort=c=>c?(c.startsWith('Svaz')?'Svaz':c):'Ostatní';
+const compShort=c=>c?(c.startsWith('Svaz – ')||c==='Svaz'?'Svaz':c):'Ostatní';
+// záložka vybraná po otevření stránky (když v datech není, otevře se Vše)
+const DEFAULT_TAB='Svaz- o umístění';
+let firstFill=true;
 
 function seasons(){const s=[...new Set(state.matches.map(m=>seasonOf(m.date)))].sort().reverse();
   const cur=seasonOf(new Date().toISOString().slice(0,10));if(!s.includes(cur))s.unshift(cur);return s}
@@ -289,9 +292,10 @@ function fillSelects(){
   sel.value=s.includes(prev)||prev==='*'?prev:s[0];
   const cs=$('t-comp'),cp=cs.value,comps=[...new Set(state.matches.map(m=>compShort(m.comp)))].sort();
   cs.innerHTML='<option value="">Všechny soutěže</option>'+comps.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
-  cs.value=comps.includes(cp)?cp:'';
-  // přepínač v záhlaví: Vše · Svaz · O umístění · CCM liga (svaz první, CCM poslední)
-  const rank=c=>c==='Svaz'?0:/CCM/.test(c)?2:1;
+  const want=firstFill?DEFAULT_TAB:cp;firstFill=false;
+  cs.value=comps.includes(want)?want:'';
+  // přepínač v záhlaví: Vše · Svaz- o umístění · CCM liga · Svaz
+  const rank=c=>c==='Svaz'?2:/CCM/.test(c)?1:0;
   const tabs=[['','Vše'],...comps.sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b)).map(c=>[c,c])];
   $('ctabs').innerHTML=tabs.map(([v,l])=>`<button type="button" role="tab" data-comp="${esc(v)}" aria-selected="${cs.value===v}">${esc(l)}</button>`).join('');
 }
