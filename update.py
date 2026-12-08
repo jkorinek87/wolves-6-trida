@@ -24,15 +24,22 @@ def prague_now():
     except Exception:                       # bez databáze časových pásem: zimní čas UTC+1
         return (datetime.now(timezone.utc) + timedelta(hours=1)).replace(tzinfo=None)
 
-COMPETITION_ID = 25            # Liga mladších žáků "A" sk. 2 2026/27
+COMPETITION_ID = 25            # Liga mladších žáků "A" 2026/27
+# části soutěže (skupiny), které se stahují; číslo části je v nabídce "Části soutěže" na ceskyhokej.cz
+SVAZ_PARTS = {
+    "svaz":  {"part": 2142, "label": "Svaz"},          # Liga mladších žáků "A" sk. 2 2026/27 (základní část)
+    "svaz2": {"part": 2309, "label": "O umístění"},    # Liga mladších žáků "A" - O umístění sk. 2 2026/27
+}
+ALL_PARTS = (*SVAZ_PARTS, "ccm")
 CLUB_ID = 136                  # HC Pilsen Wolves
 TEAM = "HC Pilsen Wolves"
 SHOW_SCORERS = True            # False = na webu nebudou jména střelců posledního zápasu
 
 BASE = "https://ceskyhokej.cz"
-GAMES_URL = BASE + "/competition/games/{c}?gameListWidget-filter%5Bclub%5D={club}"
-PAGE_URL = BASE + "/competition/games/{c}?gameListWidget-page={p}&gameListWidget-filter%5Bclub%5D={club}&do=gameListWidget-changePage"
-STANDINGS_URL = BASE + "/competition/standings/{c}"
+GAMES_URL = BASE + "/competition/games/{c}?gameListWidget-filter%5Bclub%5D={club}&gameListWidget-filter%5BcompetitionPart%5D={part}"
+PAGE_URL = BASE + ("/competition/games/{c}?gameListWidget-page={p}&gameListWidget-filter%5Bclub%5D={club}"
+                   "&gameListWidget-filter%5BcompetitionPart%5D={part}&do=gameListWidget-changePage")
+STANDINGS_URL = BASE + "/competition/standings/{c}?extendedCompetitionStandingsWidget-competitionPartId={part}"
 OUT = Path(__file__).with_name("data.json")
 
 # ---- CCM Tournament League (data ze systému Kreezee Sports, který používá ccmleague.cz) ----
@@ -183,10 +190,11 @@ def parse_game(gid, text, rnd, comp, day=None):
     }
 
 
-def scrape_games():
-    games, seen = [], set()
+def scrape_games(part):
+    games = {}
     for p in range(1, 15):
-        url = GAMES_URL.format(c=COMPETITION_ID, club=CLUB_ID) if p == 1 else PAGE_URL.format(c=COMPETITION_ID, p=p, club=CLUB_ID)
+        url = (GAMES_URL.format(c=COMPETITION_ID, club=CLUB_ID, part=part) if p == 1
+               else PAGE_URL.format(c=COMPETITION_ID, p=p, club=CLUB_ID, part=part))
         f = Flat()
         f.feed(get(url))
         rnd, comp, new, day = None, "", 0, None
@@ -199,22 +207,23 @@ def scrape_games():
                 if m:
                     rnd = int(m.group(1))
                     comp = (m.group(2) or comp).strip()
-            elif tok[0] == "game" and tok[1] not in seen:
+            elif tok[0] == "game" and (tok[1] not in games or games[tok[1]]["round"] is None):
+                # zápas z kalendáře nahoře na stránce nemá kolo; v seznamu níž se přepíše
                 g = parse_game(tok[1], tok[2], rnd, comp, day)
                 if g and TEAM in (g["home"], g["away"]):
-                    seen.add(tok[1])
-                    games.append(g)
-                    new += 1
+                    new += tok[1] not in games
+                    games[tok[1]] = g
         print(f"  strana {p}: {new} zápasů")
         if new == 0:
             break
-    games.sort(key=lambda g: (g["date"], g["time"]))
-    return games
+    # zápas bez kola je jen z kalendáře nahoře na stránce (ten nefiltruje skupinu) → nepatří sem
+    return sorted((g for g in games.values() if g["round"] is not None), key=lambda g: (g["date"], g["time"]))
 
 
-def scrape_standings():
+def scrape_standings(part, games=()):
+    url = STANDINGS_URL.format(c=COMPETITION_ID, part=part)
     f = Flat()
-    f.feed(get(STANDINGS_URL.format(c=COMPETITION_ID)))
+    f.feed(get(url))
     heading = ""
     for tok in f.tokens:
         if tok[0] == "text" and re.search(r"sk\.\s*\d|Liga", tok[1]):
@@ -228,7 +237,13 @@ def scrape_standings():
                 rows.append({"pos": int(r[0].rstrip(".")), "team": r[1], "z": r[2], "v": r[3],
                              "r": r[4], "p": r[5], "score": r[6], "b": r[7]})
         if any(TEAM in x["team"] for x in rows):
-            return {"name": heading, "rows": rows, "url": STANDINGS_URL.format(c=COMPETITION_ID)}
+            return {"name": heading, "rows": rows, "url": url}
+    # svaz tabulku ukáže až po prvním odehraném zápase skupiny; do té doby týmy s nulami
+    if games and not any(g["hs"] is not None for g in games):
+        teams = sorted({t for g in games for t in (g["home"], g["away"])}, key=lambda t: (t != TEAM, t))
+        rows = [{"pos": i + 1, "team": t, "z": "0", "v": "0", "r": "0", "p": "0", "score": "0:0", "b": "0"}
+                for i, t in enumerate(teams)]
+        return {"name": games[0]["competition"], "rows": rows, "url": url}
     return None
 
 
@@ -440,29 +455,53 @@ def load_old():
         return {}
 
 
-def main(parts=("svaz", "ccm")):
-    """parts: co stáhnout – "svaz", "ccm" nebo obojí; zbytek se převezme z minulého data.json."""
+def scrape_svaz(key, old_part):
+    """Zápasy, tabulka a branky posledního zápasu jedné části svazové soutěže."""
+    part = SVAZ_PARTS[key]["part"]
+    print(f"Stahuji zápasy ({SVAZ_PARTS[key]['label']})…")
+    games = scrape_games(part)
+    if not games:
+        print("  ! žádné zápasy, ponechávám stará data", file=sys.stderr)
+        return old_part
+    print("Stahuji tabulku…")
+    standings = scrape_standings(part, games)
+    if not standings:
+        print("  ! tabulku se nepodařilo najít, ponechávám starou", file=sys.stderr)
+        standings = (old_part or {}).get("standings")
+    played = [g for g in games if g["hs"] is not None]
+    if SHOW_SCORERS and played:
+        last = played[-1]
+        print(f"Stahuji branky posledního zápasu ({last['date']})…")
+        try:
+            last["goals"] = scrape_goals(last)
+            print(f"  {len(last['goals'])} branek")
+        except Exception as e:
+            print(f"  ! branky se nepodařilo stáhnout: {e}", file=sys.stderr)
+    comp = next((g["competition"] for g in games if g.get("competition")), "")
+    return {"competition": comp, "label": SVAZ_PARTS[key]["label"], "games": games, "standings": standings,
+            "source": GAMES_URL.format(c=COMPETITION_ID, club=CLUB_ID, part=part)}
+
+
+def main(parts=ALL_PARTS):
+    """parts: co stáhnout – "svaz", "svaz2", "ccm"; zbytek se převezme z minulého data.json."""
     old = load_old()
-    games, standings = old.get("games") or [], old.get("standings")
+    # základní část svazu je kvůli starším verzím webu uložená přímo nahoře (games, standings)
+    svaz = {"competition": old.get("competition", ""), "games": old.get("games") or [],
+            "standings": old.get("standings"), "source": old.get("source", "")}
     if "svaz" in parts:
-        print("Stahuji zápasy…")
-        games = scrape_games()
-        print("Stahuji tabulku…")
-        standings = scrape_standings()
-        if not games:
+        svaz = scrape_svaz("svaz", svaz)
+        if not svaz["games"]:
             sys.exit("Nenašel jsem žádné zápasy – data.json nechávám beze změny.")
-        if not standings:
-            print("  ! tabulku se nepodařilo najít, ponechávám starou", file=sys.stderr)
-            standings = old.get("standings")
-        played = [g for g in games if g["hs"] is not None]
-        if SHOW_SCORERS and played:
-            last = played[-1]
-            print(f"Stahuji branky posledního zápasu ({last['date']})…")
+    extra = {}
+    for key in SVAZ_PARTS:
+        if key == "svaz":
+            continue
+        extra[key] = old.get(key)
+        if key in parts:
             try:
-                last["goals"] = scrape_goals(last)
-                print(f"  {len(last['goals'])} branek")
+                extra[key] = scrape_svaz(key, old.get(key))
             except Exception as e:
-                print(f"  ! branky se nepodařilo stáhnout: {e}", file=sys.stderr)
+                print(f"  ! {key} se nepodařilo stáhnout ({e}), ponechávám stará data", file=sys.stderr)
     ccm = old.get("ccm")
     if CCM and "ccm" in parts:
         print("Stahuji CCM ligu…")
@@ -473,20 +512,21 @@ def main(parts=("svaz", "ccm")):
         except Exception as e:
             print(f"  ! CCM ligu se nepodařilo stáhnout ({e}), ponechávám stará data", file=sys.stderr)
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
-    comp = next((g["competition"] for g in games if g.get("competition")), old.get("competition", ""))
     data = {
         "team": TEAM,
-        "competition": comp,
+        "competition": svaz["competition"],
         # "updated" = poslední úplná (hodinová) aktualizace, "live_updated" = poslední stažení během zápasu
-        "updated": now if set(parts) >= {"svaz", "ccm"} else old.get("updated", now),
+        "updated": now if set(parts) >= set(ALL_PARTS) else old.get("updated", now),
         "live_updated": now,
-        "source": GAMES_URL.format(c=COMPETITION_ID, club=CLUB_ID),
-        "games": games,
-        "standings": standings,
+        "source": svaz["source"],
+        "games": svaz["games"],
+        "standings": svaz["standings"],
+        **extra,
         "ccm": ccm,
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
-    print(f"Hotovo ({' + '.join(parts)}): svaz {len(games)} zápasů, CCM {len((ccm or {}).get('games') or [])} zápasů, uloženo do {OUT.name}.")
+    counts = ", ".join(f"{k} {len((data.get(k) or {}).get('games') or [])}" for k in extra)
+    print(f"Hotovo ({' + '.join(parts)}): svaz {len(svaz['games'])}, {counts}, CCM {len((ccm or {}).get('games') or [])} zápasů, uloženo do {OUT.name}.")
 
 
 def match_window(g, now):
@@ -507,16 +547,19 @@ def what_to_update():
     jinak jen soutěž, jejíž zápas se právě hraje. Vrací (seznam částí, důvod)."""
     d = load_old()
     if not d:
-        return ["svaz", "ccm"], "data.json chybí"
+        return list(ALL_PARTS), "data.json chybí"
     try:
         age = datetime.now(timezone.utc) - datetime.fromisoformat(d["updated"])
         if age > timedelta(minutes=55):
-            return ["svaz", "ccm"], f"hodinová aktualizace (poslední před {int(age.total_seconds() // 60)} min)"
+            return list(ALL_PARTS), f"hodinová aktualizace (poslední před {int(age.total_seconds() // 60)} min)"
     except Exception:
-        return ["svaz", "ccm"], "neznámý čas poslední aktualizace"
+        return list(ALL_PARTS), "neznámý čas poslední aktualizace"
     now = prague_now()
     parts, why = [], []
-    for part, gs in (("svaz", d.get("games") or []), ("ccm", (d.get("ccm") or {}).get("games") or [])):
+    sources = [("svaz", d.get("games") or [])]
+    sources += [(k, (d.get(k) or {}).get("games") or []) for k in SVAZ_PARTS if k != "svaz"]
+    sources += [("ccm", (d.get("ccm") or {}).get("games") or [])]
+    for part, gs in sources:
         hit = next((g for g in gs if match_window(g, now)), None)
         if hit:
             parts.append(part)
@@ -534,4 +577,4 @@ if __name__ == "__main__":
     else:
         # --parts=svaz / --parts=ccm stáhne jen jednu soutěž, bez parametru obě
         arg = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--parts=")), "")
-        main(tuple(p for p in arg.split(",") if p) or ("svaz", "ccm"))
+        main(tuple(p for p in arg.split(",") if p) or ALL_PARTS)

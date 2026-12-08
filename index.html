@@ -261,8 +261,11 @@ function fromJson(d){
     per:g.periods||'',note:g.place?'místo: '+g.place:'',src:g.url||'',goals:Array.isArray(g.goals)?g.goals.map(x=>({t:x.time,side:x.us?'us':'them',by:x.scorer,ast:x.assists,sit:x.situation,o:x.order})):undefined}});
   const tbl=(st,comp,srcName,fallback)=>st&&Array.isArray(st.rows)?[{comp,srcName,name:st.name||fallback||'',src:st.url||'',updated:upd,rows:st.rows.map(r=>[r.team,r.z,r.v,r.r,r.p,r.score,r.b])}]:[];
   const svaz=d.competition?'Svaz – '+d.competition:'Svaz',c=d.ccm||{},ccm=c.competition||'CCM liga';
-  const matches=[...conv(d.games,svaz),...conv(c.games,ccm)];
-  const tables=[...tbl(d.standings,'Svaz','ceskyhokej.cz',d.competition),...tbl(c.standings,ccm,'ccmleague.cz',ccm)];
+  // další části svazové soutěže (svaz2, svaz3…), každá má vlastní záložku podle "label"
+  const parts=Object.keys(d).filter(k=>/^svaz\d+$/.test(k)&&d[k]).map(k=>d[k]);
+  const matches=[...conv(d.games,svaz),...parts.flatMap(p=>conv(p.games,p.label||p.competition)),...conv(c.games,ccm)];
+  const tables=[...tbl(d.standings,'Svaz','ceskyhokej.cz',d.competition),
+    ...parts.flatMap(p=>tbl(p.standings,p.label||p.competition,'ceskyhokej.cz',p.competition)),...tbl(c.standings,ccm,'ccmleague.cz',ccm)];
   return {matches,tables,updated:upd,liveUpdated:d.live_updated||''};
 }
 
@@ -287,8 +290,9 @@ function fillSelects(){
   const cs=$('t-comp'),cp=cs.value,comps=[...new Set(state.matches.map(m=>compShort(m.comp)))].sort();
   cs.innerHTML='<option value="">Všechny soutěže</option>'+comps.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
   cs.value=comps.includes(cp)?cp:'';
-  // přepínač v záhlaví: Vše · Svaz · CCM liga (svaz první)
-  const tabs=[['','Vše'],...comps.sort((a,b)=>(b==='Svaz')-(a==='Svaz')||a.localeCompare(b)).map(c=>[c,c])];
+  // přepínač v záhlaví: Vše · Svaz · O umístění · CCM liga (svaz první, CCM poslední)
+  const rank=c=>c==='Svaz'?0:/CCM/.test(c)?2:1;
+  const tabs=[['','Vše'],...comps.sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b)).map(c=>[c,c])];
   $('ctabs').innerHTML=tabs.map(([v,l])=>`<button type="button" role="tab" data-comp="${esc(v)}" aria-selected="${cs.value===v}">${esc(l)}</button>`).join('');
 }
 
@@ -347,9 +351,11 @@ function render(){
   // příští: nejbližší zápas z každé soutěže (svaz a CCM liga), nejdřívější nahoře
   const nextComps=['Svaz',...new Set(state.matches.map(m=>compShort(m.comp)))].filter((c,i,a)=>a.indexOf(c)===i&&(!comp||c===comp));
   // z každé soutěže všechny zápasy nejbližšího hracího dne (CCM hraje 2 zápasy v jeden den)
-  const nextRows=nextComps.flatMap(c=>{const f=next.find(m=>compShort(m.comp)===c);
+  let nextRows=nextComps.flatMap(c=>{const f=next.find(m=>compShort(m.comp)===c);
     return f?next.filter(m=>compShort(m.comp)===c&&m.date===f.date).map(m=>({c,m})):[{c,m:null}]})
     .sort((a,b)=>!a.m?1:!b.m?-1:-byDate(a.m,b.m));
+  // soutěž bez dalšího zápasu (např. dohraná základní část) ukázat jen, když je vybraná nebo nic jiného není
+  if(!comp&&nextRows.some(r=>r.m))nextRows=nextRows.filter(r=>r.m);
   $('upcoming').innerHTML=nextRows.map(({c,m})=>m?`<div><div class="when">${esc(dow(m.date))} ${esc(fmt(m.date).replace(/ \d{4}$/,''))}<br><span class="src">${m.live?'<span class="livedot"></span>hraje se':esc(m.time||'')}</span></div>
     <div><b>${m.venue==='H'?'Wolves – '+esc(m.opp):esc(m.opp)+' – Wolves'}</b>${m.live?` <b class="livesc">${esc(m.venue==='H'?m.us:m.them)}:${esc(m.venue==='H'?m.them:m.us)}</b>`:''}<div class="src">${m.venue==='H'?'doma':'venku'} · ${esc(compShort(m.comp))}${m.round?' · '+esc(m.round)+'. kolo':''}</div></div></div>`
     :`<div><div class="when">—</div><div><b>${esc(c)}</b><div class="src">Další zápas zatím není naplánovaný.</div></div></div>`).join('');

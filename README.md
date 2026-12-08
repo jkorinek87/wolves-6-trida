@@ -10,7 +10,7 @@ Data se stahují ze stránek Českého hokeje (ceskyhokej.cz). Po zveřejnění 
 |---|---|
 | `index.html` | samotný web |
 | `data.json` | stažené zápasy a tabulka |
-| `update.py` | skript, který stáhne aktuální data ze svazu |
+| `update.py` | skript, který stáhne aktuální data ze svazu (základní část i skupina O umístění) a z CCM ligy |
 | `.github/workflows/update.yml` | automatická denní aktualizace a zveřejnění na GitHubu |
 
 ## 1. Vyzkoušení u sebe v terminálu
