@@ -1,8 +1,8 @@
 {
  "team": "HC Pilsen Wolves",
  "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
- "updated": "2026-12-12T17:06+00:00",
- "live_updated": "2026-12-12T17:06+00:00",
+ "updated": "2026-12-12T18:14+00:00",
+ "live_updated": "2026-12-12T18:14+00:00",
  "source": "https://ceskyhokej.cz/competition/games/25?gameListWidget-filter%5Bclub%5D=136&gameListWidget-filter%5BcompetitionPart%5D=2142",
  "games": [
   {
@@ -385,22 +385,6 @@
   "label": "Svaz- o umístění",
   "games": [
    {
-    "id": "237099",
-    "round": 1,
-    "competition": "Liga mladších žáků \"A\" - O umístění sk. 2 2026/27",
-    "date": "2026-12-13",
-    "time": "12:00",
-    "home": "HC Pilsen Wolves",
-    "away": "BYD Energie Karlovy Vary",
-    "hs": null,
-    "as": null,
-    "periods": "",
-    "type": "",
-    "url": "https://ceskyhokej.cz/game/detail/237099",
-    "live": false,
-    "state": ""
-   },
-   {
     "id": "237102",
     "round": 2,
     "competition": "Liga mladších žáků \"A\" - O umístění sk. 2 2026/27",
@@ -429,6 +413,22 @@
     "periods": "",
     "type": "",
     "url": "https://ceskyhokej.cz/game/detail/237106",
+    "live": false,
+    "state": ""
+   },
+   {
+    "id": "237099",
+    "round": 1,
+    "competition": "Liga mladších žáků \"A\" - O umístění sk. 2 2026/27",
+    "date": "2027-01-06",
+    "time": "14:35",
+    "home": "HC Pilsen Wolves",
+    "away": "BYD Energie Karlovy Vary",
+    "hs": null,
+    "as": null,
+    "periods": "",
+    "type": "",
+    "url": "https://ceskyhokej.cz/game/detail/237099",
     "live": false,
     "state": ""
    },
@@ -646,6 +646,26 @@
    "rows": [
     {
      "pos": 1,
+     "team": "HC Klatovy",
+     "z": "1",
+     "v": "0",
+     "r": "1",
+     "p": "0",
+     "score": "8:8",
+     "b": "1"
+    },
+    {
+     "pos": 2,
+     "team": "HC Meteor Třemošná",
+     "z": "1",
+     "v": "0",
+     "r": "1",
+     "p": "0",
+     "score": "8:8",
+     "b": "1"
+    },
+    {
+     "pos": 3,
      "team": "HC Pilsen Wolves",
      "z": "0",
      "v": "0",
@@ -655,17 +675,7 @@
      "b": "0"
     },
     {
-     "pos": 2,
-     "team": "BYD Energie Karlovy Vary",
-     "z": "0",
-     "v": "0",
-     "r": "0",
-     "p": "0",
-     "score": "0:0",
-     "b": "0"
-    },
-    {
-     "pos": 3,
+     "pos": 4,
      "team": "HC Baník Sokolov",
      "z": "0",
      "v": "0",
@@ -675,18 +685,8 @@
      "b": "0"
     },
     {
-     "pos": 4,
-     "team": "HC Klatovy",
-     "z": "0",
-     "v": "0",
-     "r": "0",
-     "p": "0",
-     "score": "0:0",
-     "b": "0"
-    },
-    {
      "pos": 5,
-     "team": "HC Meteor Třemošná",
+     "team": "BYD Energie Karlovy Vary",
      "z": "0",
      "v": "0",
      "r": "0",
