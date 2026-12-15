@@ -1,8 +1,8 @@
 {
  "team": "HC Pilsen Wolves",
  "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
- "updated": "2026-12-15T12:48+00:00",
- "live_updated": "2026-12-15T12:48+00:00",
+ "updated": "2026-12-15T14:49+00:00",
+ "live_updated": "2026-12-15T14:49+00:00",
  "source": "https://ceskyhokej.cz/competition/games/25?gameListWidget-filter%5Bclub%5D=136&gameListWidget-filter%5BcompetitionPart%5D=2142",
  "games": [
   {
@@ -1002,14 +1002,79 @@
     "time": "11:45",
     "home": "HC Pilsen Wolves",
     "away": "BK Mlada Boleslav",
-    "hs": null,
-    "as": null,
+    "hs": 4,
+    "as": 3,
     "periods": "",
     "type": "",
     "place": "Pilsen Wolves",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754854",
     "live": false,
-    "state": ""
+    "state": "",
+    "goals": [
+     {
+      "time": "1. tř.",
+      "order": 10000.0,
+      "us": true,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.001,
+      "us": true,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.002,
+      "us": true,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.003,
+      "us": true,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.004,
+      "us": false,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.005,
+      "us": false,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.006,
+      "us": false,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     }
+    ]
    },
    {
     "id": "ccm-754856",
@@ -1019,14 +1084,124 @@
     "time": "14:45",
     "home": "Pirati Chomutov",
     "away": "HC Pilsen Wolves",
-    "hs": null,
-    "as": null,
+    "hs": 9,
+    "as": 3,
     "periods": "",
     "type": "",
     "place": "Pilsen Wolves",
     "url": "https://ccm-tournament-league-2015.kreezee-sports.com/scores/game-754856",
     "live": false,
-    "state": ""
+    "state": "",
+    "goals": [
+     {
+      "time": "1. tř.",
+      "order": 10000.0,
+      "us": false,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.001,
+      "us": false,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.002,
+      "us": false,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.003,
+      "us": false,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.004,
+      "us": false,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.005,
+      "us": false,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.006,
+      "us": false,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.007,
+      "us": false,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.008,
+      "us": false,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.009,
+      "us": true,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.01,
+      "us": true,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     },
+     {
+      "time": "1. tř.",
+      "order": 10000.011,
+      "us": true,
+      "score": "",
+      "scorer": "",
+      "assists": "",
+      "situation": ""
+     }
+    ]
    },
    {
     "id": "ccm-754857",
@@ -1157,6 +1332,16 @@
     },
     {
      "pos": 3,
+     "team": "Pirati Chomutov",
+     "z": "8",
+     "v": "4",
+     "r": "0",
+     "p": "4",
+     "score": "51:44",
+     "b": "9"
+    },
+    {
+     "pos": 4,
      "team": "HC Dynamo Pardubice",
      "z": "6",
      "v": "4",
@@ -1166,7 +1351,7 @@
      "b": "8"
     },
     {
-     "pos": 4,
+     "pos": 5,
      "team": "HC Litvinov",
      "z": "8",
      "v": "3",
@@ -1176,33 +1361,23 @@
      "b": "6"
     },
     {
-     "pos": 5,
-     "team": "Pirati Chomutov",
+     "pos": 6,
+     "team": "HC Pilsen Wolves",
      "z": "6",
      "v": "2",
      "r": "0",
      "p": "4",
-     "score": "32:41",
+     "score": "17:26",
      "b": "5"
-    },
-    {
-     "pos": 6,
-     "team": "HC Pilsen Wolves",
-     "z": "4",
-     "v": "1",
-     "r": "0",
-     "p": "3",
-     "score": "10:14",
-     "b": "3"
     },
     {
      "pos": 7,
      "team": "BK Mlada Boleslav",
-     "z": "4",
+     "z": "6",
      "v": "0",
      "r": "0",
-     "p": "4",
-     "score": "8:32",
+     "p": "6",
+     "score": "11:46",
      "b": "0"
     }
    ],
