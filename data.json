@@ -1,8 +1,8 @@
 {
  "team": "HC Pilsen Wolves",
  "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
- "updated": "2026-12-19T12:18+00:00",
- "live_updated": "2026-12-19T12:58+00:00",
+ "updated": "2026-12-19T13:38+00:00",
+ "live_updated": "2026-12-19T13:38+00:00",
  "source": "https://ceskyhokej.cz/competition/games/25?gameListWidget-filter%5Bclub%5D=136&gameListWidget-filter%5BcompetitionPart%5D=2142",
  "games": [
   {
@@ -392,13 +392,13 @@
     "time": "",
     "home": "HC Klatovy",
     "away": "HC Pilsen Wolves",
-    "hs": 4,
-    "as": 3,
+    "hs": 5,
+    "as": 6,
     "periods": "",
     "type": "",
     "url": "https://ceskyhokej.cz/game/detail/237102",
     "live": true,
-    "state": "2. třetina",
+    "state": "3. třetina",
     "goals": [
      {
       "time": "00:44",
@@ -455,6 +455,38 @@
       "scorer": "Jakub Jiřík",
       "assists": "",
       "situation": "4/4"
+     },
+     {
+      "time": "44:18",
+      "us": true,
+      "score": "4:4",
+      "scorer": "Kryštof Jan",
+      "assists": "Matyáš Beneš",
+      "situation": "5/5"
+     },
+     {
+      "time": "48:15",
+      "us": true,
+      "score": "4:5",
+      "scorer": "Matyáš Beneš",
+      "assists": "Miloslav Zíka",
+      "situation": "5/5"
+     },
+     {
+      "time": "52:00",
+      "us": true,
+      "score": "4:6",
+      "scorer": "Tomáš Purkrt",
+      "assists": "Vítězslav Fišer",
+      "situation": "5/5"
+     },
+     {
+      "time": "55:26",
+      "us": false,
+      "score": "5:6",
+      "scorer": "Adéla Škampová",
+      "assists": "Jan Sládek",
+      "situation": "5/5"
      }
     ]
    },
