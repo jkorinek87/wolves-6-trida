@@ -2,7 +2,7 @@
  "team": "HC Pilsen Wolves",
  "competition": "Liga mladších žáků \"A\" sk. 2 2026/27",
  "updated": "2026-12-19T12:18+00:00",
- "live_updated": "2026-12-19T12:18+00:00",
+ "live_updated": "2026-12-19T12:58+00:00",
  "source": "https://ceskyhokej.cz/competition/games/25?gameListWidget-filter%5Bclub%5D=136&gameListWidget-filter%5BcompetitionPart%5D=2142",
  "games": [
   {
@@ -392,14 +392,71 @@
     "time": "",
     "home": "HC Klatovy",
     "away": "HC Pilsen Wolves",
-    "hs": 0,
-    "as": 2,
+    "hs": 4,
+    "as": 3,
     "periods": "",
     "type": "",
     "url": "https://ceskyhokej.cz/game/detail/237102",
     "live": true,
-    "state": "1. třetina",
-    "goals": []
+    "state": "2. třetina",
+    "goals": [
+     {
+      "time": "00:44",
+      "us": true,
+      "score": "0:1",
+      "scorer": "Jan Hájek",
+      "assists": "",
+      "situation": "5/5"
+     },
+     {
+      "time": "13:54",
+      "us": true,
+      "score": "0:2",
+      "scorer": "Matyáš Beneš",
+      "assists": "Jan Hájek",
+      "situation": "5/4"
+     },
+     {
+      "time": "19:28",
+      "us": false,
+      "score": "1:2",
+      "scorer": "Matěj Maxa",
+      "assists": "David Strejc",
+      "situation": "5/5"
+     },
+     {
+      "time": "19:49",
+      "us": false,
+      "score": "2:2",
+      "scorer": "Barbora Hojáková",
+      "assists": "Jakub Jiřík",
+      "situation": "5/5"
+     },
+     {
+      "time": "21:53",
+      "us": false,
+      "score": "3:2",
+      "scorer": "Matěj Maxa",
+      "assists": "Kryštof Toman, David Strejc",
+      "situation": "5/5"
+     },
+     {
+      "time": "31:52",
+      "us": true,
+      "score": "3:3",
+      "scorer": "Vítězslav Fišer",
+      "assists": "",
+      "situation": "4/5"
+     },
+     {
+      "time": "33:02",
+      "us": false,
+      "score": "4:3",
+      "scorer": "Jakub Jiřík",
+      "assists": "",
+      "situation": "4/4"
+     }
+    ]
    },
    {
     "id": "237106",
